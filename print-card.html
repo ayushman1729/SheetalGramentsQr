@@ -142,15 +142,25 @@
       box-shadow: 0 24px 52px rgba(17, 17, 21, 0.22);
     }
 
-    /* ================= FRONT SIDE (Full Clean Storefront Photo + Professional Bottom Nameplate) ================= */
+    /* ================= FRONT SIDE (Full Photo Strictly Inside Gold Border + Matte Obsidian Frame) ================= */
     .card-front {
-      background: #101014;
+      background: #0d0d11;
       color: #fff;
+      padding: 9px;
+      display: flex;
+    }
+    .front-inner-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 18px 26px;
-      border: 1.5px solid rgba(223, 184, 82, 0.75);
+      padding: 16px 22px;
+      background: #101014;
     }
     .front-photo-bg {
       position: absolute;
@@ -167,24 +177,18 @@
       z-index: 1;
       background: linear-gradient(
         180deg,
-        rgba(14, 14, 18, 0.04) 0%,
-        rgba(14, 14, 18, 0.16) 36%,
-        rgba(16, 14, 19, 0.88) 62%,
-        rgba(14, 12, 16, 0.98) 100%
+        rgba(14, 14, 18, 0.38) 0%,
+        rgba(14, 14, 18, 0.0) 12%,
+        rgba(14, 14, 18, 0.14) 40%,
+        rgba(14, 13, 18, 0.88) 64%,
+        rgba(13, 13, 17, 0.98) 84%,
+        #0d0d11 100%
       );
-    }
-    .front-gold-border {
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(223, 184, 82, 0.55);
-      border-radius: 11px;
-      z-index: 2;
-      pointer-events: none;
     }
 
     .front-center {
       position: relative;
-      z-index: 3;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -192,11 +196,11 @@
     }
     .front-name-main {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 31px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: 0.7px;
       color: #ffffff;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
       line-height: 1.05;
     }
     .front-name-sub {
@@ -369,8 +373,9 @@
 
     @media (max-width: 580px) {
       .biz-card { height: 224px; }
-      .card-front { padding: 12px 16px; }
-      .front-name-main { font-size: 23px; }
+      .card-front { padding: 7px; }
+      .front-inner-box { padding: 10px 14px; border-radius: 10px; }
+      .front-name-main { font-size: 22px; }
       .front-name-sub { font-size: 8px; letter-spacing: 2.2px; margin-top: 3px; }
       .front-rule { margin: 5px 0 4px; width: 56px; }
       .front-tags { font-size: 7.5px; }
@@ -459,16 +464,17 @@
       <div class="card-block">
         <span class="side-label">Front Side (Samne ka Hisaa)</span>
         <div class="biz-card card-front" id="card-front">
-          <img id="front-bg-img" class="front-photo-bg" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
-          <div class="front-scrim"></div>
-          <div class="front-gold-border"></div>
+          <div class="front-inner-box">
+            <img id="front-bg-img" class="front-photo-bg" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
+            <div class="front-scrim"></div>
 
-          <div class="front-center">
-            <h2 class="front-name-main">Sheetal Garments</h2>
-            <div class="front-name-sub">Ethnic &amp; Casual Women’s Wear</div>
-            <div class="front-rule"></div>
-            <p class="front-tags">Suits • Kurtis • Co-ord Sets • Party Wear</p>
-            <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
+            <div class="front-center">
+              <h2 class="front-name-main">Sheetal Garments</h2>
+              <div class="front-name-sub">Ethnic &amp; Casual Women’s Wear</div>
+              <div class="front-rule"></div>
+              <p class="front-tags">Suits • Kurtis • Co-ord Sets • Party Wear</p>
+              <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
+            </div>
           </div>
         </div>
       </div>
