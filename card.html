@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sheetal Garments | Connect, Enquiry &amp; Boutique Showcase</title>
-  <meta name="description" content="Connect with Sheetal Garments, Deoria — Send Women Clothing, Ethnic Suit &amp; Party Wear enquiries, chat on WhatsApp, follow on Instagram, call or get showroom directions." />
+  <title>Sheetal Garments | Connect, Enquiry &amp; Boutique Card</title>
+  <meta name="description" content="Connect with Sheetal Garments, Deoria — Send Ethnic &amp; Casual Women's Wear enquiries, chat on WhatsApp, follow on Instagram, call or get showroom directions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --maroon-deep: #240712;
-      --maroon: #6b0f2b;
-      --crimson: #9f1239;
-      --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --cream: #fffcf9;
-      --ink: #181014;
-      --muted: #6b5b62;
+      --plum-deep: #3b1528;
+      --plum-mid: #6d2947;
+      --mauve: #9d4e6b;
+      --blush: #fdf6f4;
+      --blush-card: #ffffff;
+      --border: #ecd9d5;
+      --accent: #e6c280;
+      --ink: #2b1420;
+      --muted: #6e4e5c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
-      background: radial-gradient(circle at top, #4a0d23 0%, #1d060e 65%, #120308 100%);
+      background: radial-gradient(circle at top, #541d37 0%, #311020 45%, #210a15 100%);
       color: var(--ink);
       min-height: 100vh;
       padding: 16px 12px 44px;
@@ -38,152 +39,158 @@
     .vcard {
       width: 100%;
       max-width: 440px;
-      background: var(--cream);
+      background: var(--blush);
       border-radius: 26px;
       overflow: hidden;
-      border: 2px solid rgba(212, 175, 55, 0.72);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(212, 175, 55, 0.14);
+      border: 1.5px solid rgba(230, 194, 128, 0.55);
+      box-shadow: 0 28px 65px rgba(15, 4, 10, 0.52);
     }
 
-    /* Clean Storefront Showcase */
-    .card-photo-frame {
-      background: #14040a;
-      padding: 12px 12px 0;
-    }
-    .card-photo-wrap {
+    /* Boutique Line-Art Hero Header (Matches Visiting Card Front) */
+    .boutique-hero {
       position: relative;
-      border-radius: 16px;
       overflow: hidden;
-      height: 180px;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(135deg, #4b1831 0%, #7d3352 58%, #9f4b6c 100%);
+      color: #fff;
+      padding: 20px 18px 20px 12px;
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid rgba(230, 194, 128, 0.65);
     }
-    .card-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .photo-badge {
+    .hero-blob-tl {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(24, 7, 13, 0.84);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(243, 229, 171, 0.55);
-      color: var(--gold-light);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
+      top: -55px;
+      left: -45px;
+      width: 190px;
+      height: 170px;
+      border-radius: 48% 52% 64% 36% / 44% 58% 42% 56%;
+      background: rgba(247, 223, 219, 0.14);
+      pointer-events: none;
+    }
+    .hero-blob-br {
+      position: absolute;
+      bottom: -65px;
+      right: -45px;
+      width: 190px;
+      height: 165px;
+      border-radius: 62% 38% 46% 54% / 58% 42% 58% 42%;
+      background: rgba(247, 223, 219, 0.14);
+      pointer-events: none;
+    }
+    .hero-inner-line {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 17px;
+      pointer-events: none;
     }
 
-    /* Royal Crest Plate */
-    .crest-plate {
-      background: linear-gradient(145deg, #240712 0%, #5e0d27 55%, #881337 100%);
-      color: #fff;
-      text-align: center;
-      padding: 16px 18px 18px;
-      border-bottom: 2px solid var(--gold);
+    .hero-art {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .crest-plate h1 {
+    .hero-art svg {
+      width: 112px;
+      height: 152px;
+      overflow: visible;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      padding-right: 6px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .hero-text h1 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 28px;
+      font-size: 31px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      line-height: 0.96;
       color: #fff;
     }
-    .gold-rule {
-      width: 76px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 6px auto 7px;
-    }
-    .crest-tagline {
-      font-size: 11.5px;
+    .hero-garments {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
       font-weight: 600;
-      color: var(--gold-light);
-      letter-spacing: 0.35px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff7f4;
+      margin-top: 2px;
     }
-    .crest-city {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.82);
+    .hero-rule {
+      width: 58px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 8px 0 7px;
+    }
+    .hero-tagline {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.35;
+    }
+    .hero-city {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.84);
       margin-top: 3px;
     }
 
+    /* Card Body (Soft Blush Cream Matching Card Back) */
     .vcard-body {
-      padding: 16px 16px 20px;
-    }
-
-    /* Lookbook Strip */
-    .lookbook-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .look-item {
+      padding: 18px 16px 20px;
       position: relative;
-      height: 72px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid #edd9df;
-      box-shadow: 0 4px 10px rgba(107, 15, 43, 0.08);
-    }
-    .look-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .look-item span {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 3px 4px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(transparent, rgba(24, 7, 13, 0.86));
-      text-align: center;
     }
 
     .sec-label {
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: var(--maroon);
+      color: var(--plum-mid);
       text-align: center;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
-    /* 1-Tap Connect Grid */
+    /* 1-Tap Connect Hub */
     .connect-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
     .conn-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       text-decoration: none;
       padding: 11px 4px;
-      border-radius: 14px;
+      border-radius: 15px;
       font-size: 11px;
       font-weight: 700;
-      color: #181014;
+      color: var(--ink);
       background: #fff;
-      border: 1.5px solid #eee0e4;
-      box-shadow: 0 4px 12px rgba(24, 16, 20, 0.05);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(75, 24, 49, 0.05);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .conn-btn:active { transform: scale(0.96); }
     .conn-ico {
@@ -199,18 +206,18 @@
 
     .conn-wa .conn-ico { background: linear-gradient(135deg, #25d366, #128c7e); }
     .conn-ig .conn-ico { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
-    .conn-call .conn-ico { background: linear-gradient(135deg, #9f1239, #6b0f2b); }
-    .conn-loc .conn-ico { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .conn-call .conn-ico { background: linear-gradient(135deg, #7d3352, #4b1831); }
+    .conn-loc .conn-ico { background: linear-gradient(135deg, #d94857, #b22635); }
     .conn-btn.is-pending { opacity: 0.72; border-style: dashed; }
 
     /* Customer Enquiry Form Card */
     .enquiry-card {
       background: #fff;
-      border: 1.5px solid #ead4dc;
+      border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 15px 14px;
-      margin-bottom: 13px;
-      box-shadow: 0 6px 20px rgba(107, 15, 43, 0.06);
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(75, 24, 49, 0.05);
     }
     .enquiry-head {
       text-align: center;
@@ -218,9 +225,9 @@
     }
     .enquiry-head h2 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
-      color: var(--maroon);
+      color: var(--plum-deep);
     }
     .enquiry-head p {
       font-size: 11.5px;
@@ -231,13 +238,14 @@
     .cat-chips {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
     .cat-chip {
-      border: 1px solid #e7d2da;
-      background: #fff9fa;
-      color: var(--maroon);
+      border: 1px solid #e6cfd6;
+      background: #fdf6f4;
+      color: var(--plum-mid);
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -245,8 +253,8 @@
       cursor: pointer;
     }
     .cat-chip.active {
-      background: var(--maroon);
-      border-color: var(--maroon);
+      background: linear-gradient(135deg, #7d3352, #4b1831);
+      border-color: #4b1831;
       color: #fff;
     }
 
@@ -270,17 +278,18 @@
     .f-group input,
     .f-group textarea {
       width: 100%;
-      border: 1.5px solid #e5d4da;
-      background: #fffdfb;
+      border: 1.5px solid #e7d5d9;
+      background: #fffcfb;
       border-radius: 10px;
       padding: 8px 10px;
       font-family: inherit;
       font-size: 12.5px;
+      color: var(--ink);
       outline: none;
     }
     .f-group input:focus,
     .f-group textarea:focus {
-      border-color: var(--crimson);
+      border-color: var(--mauve);
       background: #fff;
     }
     .f-group textarea { resize: vertical; min-height: 66px; }
@@ -300,12 +309,12 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
     }
     .btn-copy-enq {
-      border: 1.5px solid #e5d4da;
-      background: #fff8f9;
-      color: var(--maroon);
+      border: 1.5px solid #e7d5d9;
+      background: #fdf6f4;
+      color: var(--plum-mid);
       padding: 11px 12px;
       border-radius: 12px;
       font-size: 12px;
@@ -319,11 +328,11 @@
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
-      background: linear-gradient(135deg, #fff7e6 0%, #fff1f2 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.75);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 13px;
+      background: linear-gradient(135deg, #fff9ef 0%, #fdf2f4 100%);
+      border: 1.5px solid rgba(207, 166, 95, 0.72);
+      border-radius: 15px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
       color: var(--ink);
     }
     .review-banner-left {
@@ -332,35 +341,50 @@
       gap: 9px;
     }
     .review-stars { color: #d97706; font-size: 15px; }
-    .review-banner-left strong { display: block; font-size: 12.5px; color: var(--maroon); }
+    .review-banner-left strong { display: block; font-size: 12.5px; color: var(--plum-deep); }
     .review-banner-left small { display: block; font-size: 10.5px; color: var(--muted); }
-    .review-arrow { font-size: 12px; font-weight: 800; color: var(--crimson); }
+    .review-arrow { font-size: 12px; font-weight: 800; color: var(--plum-mid); }
 
     /* Boutique Info Box */
     .details-box {
-      background: #fff8f9;
-      border: 1px solid #f1e0e5;
-      border-radius: 14px;
-      padding: 11px 13px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       font-size: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .detail-row {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
       line-height: 1.4;
     }
-    .detail-row .d-ico { flex-shrink: 0; font-size: 14px; }
+    .d-ico-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--plum-mid);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .d-ico-box svg { width: 12px; height: 12px; fill: currentColor; }
+    .d-ico-box.ico-loc { background: #c93b4b; }
+    .d-ico-box.ico-ig { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
+
     .detail-row strong {
       display: block;
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
     .hidden { display: none !important; }
 
@@ -368,23 +392,23 @@
     .save-vcf-btn {
       width: 100%;
       border: none;
-      background: linear-gradient(135deg, #9f1239 0%, #6b0f2b 100%);
+      background: linear-gradient(135deg, #7d3352 0%, #4b1831 100%);
       color: #fff;
-      padding: 12px;
-      border-radius: 13px;
+      padding: 13px;
+      border-radius: 14px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(107, 15, 43, 0.25);
+      box-shadow: 0 8px 20px rgba(75, 24, 49, 0.25);
     }
 
     .owner-footer {
       text-align: center;
       font-size: 11.5px;
-      color: rgba(243, 229, 171, 0.78);
+      color: rgba(247, 223, 219, 0.78);
     }
     .owner-footer a {
-      color: var(--gold-light);
+      color: var(--accent);
       font-weight: 700;
       text-decoration: underline;
     }
@@ -394,9 +418,9 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: #181014;
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
+      background: #3b1528;
+      color: #f8e7c2;
+      border: 1px solid var(--accent);
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -411,39 +435,48 @@
 </head>
 <body>
   <main class="vcard">
-    <!-- Clean Boutique Storefront Photo -->
-    <div class="card-photo-frame">
-      <div class="card-photo-wrap">
-        <img src="assets/boutique.jpg" alt="Sheetal Garments Showroom Deoria" />
-        <span class="photo-badge">Ethnic &amp; Casual Women’s Wear</span>
-      </div>
-    </div>
+    <!-- Boutique Line-Art Header (Matches Physical Visiting Card) -->
+    <header class="boutique-hero">
+      <div class="hero-blob-tl"></div>
+      <div class="hero-blob-br"></div>
+      <div class="hero-inner-line"></div>
 
-    <!-- Brand Crest -->
-    <header class="crest-plate">
-      <h1 id="card-biz-name">Sheetal Garments</h1>
-      <div class="gold-rule"></div>
-      <p class="crest-tagline" id="card-tagline">Ethnic &amp; Casual Women’s Wear</p>
-      <p class="crest-city" id="card-city">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 225 C 32 165, 18 115, 58 72 C 94 34, 152 44, 168 88" stroke="#f3dcd8" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="4 4"/>
+          <path d="M16 205 C 48 195, 148 215, 178 178" stroke="#e6c280" stroke-opacity="0.35" stroke-width="1.2"/>
+          <line x1="100" y1="168" x2="100" y2="236" stroke="#e6c280" stroke-width="2" stroke-linecap="round"/>
+          <path d="M100 228 L76 246 M100 228 L124 246 M100 228 L100 249" stroke="#e6c280" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="100" cy="228" r="3" fill="#e6c280"/>
+          <circle cx="100" cy="24" r="4" stroke="#e6c280" stroke-width="1.6" fill="#f7ece8" fill-opacity="0.25"/>
+          <path d="M93 30 Q100 34 107 30 L106 43 Q100 46 94 43 Z" stroke="#fff5f2" stroke-width="1.5" fill="rgba(255,245,242,0.1)"/>
+          <path d="M94 43 C74 47, 63 54, 66 67 C69 80, 79 92, 82 104 C84 111, 80 116, 76 122 L124 122 C120 116, 116 111, 118 104 C121 92, 131 80, 134 67 C137 54, 126 47, 106 43"
+                stroke="#fff5f2" stroke-width="1.8" fill="rgba(255, 245, 242, 0.12)" stroke-linejoin="round"/>
+          <path d="M100 45 L100 120" stroke="#e6c280" stroke-opacity="0.7" stroke-width="1.1"/>
+          <path d="M84 53 C87 72, 89 92, 87 118" stroke="#f7ece8" stroke-opacity="0.55" stroke-width="1"/>
+          <path d="M116 53 C113 72, 111 92, 113 118" stroke="#f7ece8" stroke-opacity="0.55" stroke-width="1"/>
+          <path d="M81 107 Q100 113 119 107" stroke="#e6c280" stroke-width="2" stroke-linecap="round"/>
+          <path d="M76 122 C63 145, 49 175, 44 205 C65 212, 83 208, 100 212 C117 208, 135 212, 156 205 C151 175, 137 145, 124 122"
+                stroke="#fff5f2" stroke-width="1.8" fill="rgba(255, 245, 242, 0.14)" stroke-linejoin="round"/>
+          <path d="M86 122 C80 155, 72 182, 68 208" stroke="#f3dcd8" stroke-opacity="0.65" stroke-width="1.1"/>
+          <path d="M100 122 C100 155, 100 185, 100 211" stroke="#e6c280" stroke-opacity="0.65" stroke-width="1.1"/>
+          <path d="M114 122 C120 155, 128 182, 132 208" stroke="#f3dcd8" stroke-opacity="0.65" stroke-width="1.1"/>
+          <path d="M74 52 C60 72, 54 96, 62 126 C66 142, 56 164, 42 182" stroke="#e6c280" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M148 54 L150 60 L156 62 L150 64 L148 70 L146 64 L140 62 L146 60 Z" fill="#e6c280" fill-opacity="0.85"/>
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <span class="hero-kicker">Women’s Boutique</span>
+        <h1 id="card-biz-name">Sheetal</h1>
+        <div class="hero-garments">Garments</div>
+        <div class="hero-rule"></div>
+        <p class="hero-tagline" id="card-tagline">Ethnic &amp; Casual Women’s Wear</p>
+        <p class="hero-city" id="card-city">Raghav Nagar, Deoria</p>
+      </div>
     </header>
 
     <div class="vcard-body">
-      <!-- Real Collection Lookbook -->
-      <div class="lookbook-strip">
-        <div class="look-item">
-          <img src="assets/bridal.jpg" alt="Party Wear" />
-          <span>Party Wear</span>
-        </div>
-        <div class="look-item">
-          <img src="assets/ethnic.jpg" alt="Women Ethnic Wear" />
-          <span>Ethnic Wear</span>
-        </div>
-        <div class="look-item">
-          <img src="assets/interior.jpg" alt="Showroom Interior" />
-          <span>Showroom</span>
-        </div>
-      </div>
-
       <!-- 1-Tap Connect Hub -->
       <div class="sec-label">Connect With Us</div>
       <div class="connect-grid">
@@ -529,31 +562,39 @@
       <!-- Showroom Details -->
       <div class="details-box">
         <div class="detail-row">
-          <span class="d-ico">📍</span>
+          <span class="d-ico-box ico-loc" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
           <div>
-            <strong>Showroom Location</strong>
-            <span id="card-address">Deoria, Uttar Pradesh</span>
+            <strong>Showroom Address</strong>
+            <span id="card-address">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</span>
           </div>
         </div>
         <div class="detail-row hidden" id="phone-row">
-          <span class="d-ico">📱</span>
+          <span class="d-ico-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </span>
           <div>
             <strong>Call / WhatsApp</strong>
             <span id="card-phone"></span>
           </div>
         </div>
         <div class="detail-row hidden" id="ig-row">
-          <span class="d-ico">📸</span>
+          <span class="d-ico-box ico-ig" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </span>
           <div>
             <strong>Instagram</strong>
             <span id="card-ig-text"></span>
           </div>
         </div>
         <div class="detail-row">
-          <span class="d-ico">🕒</span>
+          <span class="d-ico-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.41l3.29 3.3-1.41 1.41L11 13.24V7h2v5.41z"/></svg>
+          </span>
           <div>
             <strong>Showroom Timings</strong>
-            <span id="card-timings">9:00 AM – 9:00 PM</span>
+            <span id="card-timings">Open Daily: 9:00 AM – 9:00 PM</span>
           </div>
         </div>
       </div>
@@ -580,7 +621,7 @@
         phone: params.get("phone") || cfg.phone || "",
         whatsapp: params.get("wa") || cfg.whatsapp || params.get("phone") || cfg.phone || "",
         instagram: params.get("ig") || cfg.instagramUrl || "",
-        address: params.get("addr") || cfg.address || "Deoria, Uttar Pradesh",
+        address: params.get("addr") || cfg.address || "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001",
         timings: params.get("time") || cfg.timings || "9:00 AM – 9:00 PM",
       };
 
@@ -608,11 +649,10 @@
       }
 
       // Sync Shop Info & Connect Links
-      if (cfg.businessName) document.getElementById("card-biz-name").textContent = cfg.businessName;
       if (cfg.brandTagline) document.getElementById("card-tagline").textContent = cfg.brandTagline;
       document.getElementById("card-city").textContent = state.address;
       document.getElementById("card-address").textContent = state.address;
-      document.getElementById("card-timings").textContent = state.timings;
+      document.getElementById("card-timings").textContent = "Open Daily: " + state.timings;
       document.getElementById("loc-link").href = cfg.googleProfileUrl || cfg.googleReviewUrl || cfg.fallbackMapsUrl;
 
       const cleanPhone = normalizePhone(state.phone);
@@ -632,7 +672,7 @@
       }
 
       if (cleanWa) {
-        const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke women ethnic & party wear collection ke baare me jaankari chahiye.");
+        const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke women ethnic & casual wear collection ke baare me jaankari chahiye.");
         waBtn.href = "https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + waMsg;
       } else {
         waBtn.classList.add("is-pending");
