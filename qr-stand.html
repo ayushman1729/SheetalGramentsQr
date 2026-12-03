@@ -6,21 +6,32 @@
   <title>QR Standee Generator | Sheetal Garments - Deoria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --plum-deep: #3b1528;
+      --plum-mid: #6d2947;
+      --mauve: #9d4e6b;
+      --blush: #fdf6f4;
+      --border: #ecd9d5;
+      --accent: #e6c280;
+      --ink: #2b1420;
+      --muted: #6e4e5c;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
-      background: #fdf8f6;
-      color: #0f172a;
+      background: #f2ecee;
+      color: var(--ink);
       padding: 20px;
     }
     .layout {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 380px 1fr;
-      gap: 24px;
+      gap: 26px;
       align-items: start;
     }
     @media (max-width: 860px) {
@@ -28,169 +39,264 @@
     }
     .panel {
       background: #fff;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 4px 20px rgba(88, 16, 40, 0.06);
-      border: 1px solid #f1e4e8;
+      box-shadow: 0 8px 24px rgba(59, 21, 40, 0.06);
+      border: 1px solid #eadce1;
     }
     .panel h1 {
       font-size: 18px;
       font-weight: 800;
-      margin-bottom: 6px;
-      color: #6b0f2b;
+      margin-bottom: 5px;
+      color: var(--plum-deep);
     }
     .panel p.sub {
-      font-size: 13px;
-      color: #64748b;
+      font-size: 12.5px;
+      color: var(--muted);
       margin-bottom: 16px;
+      line-height: 1.45;
     }
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 13px; }
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       margin-bottom: 5px;
-      color: #334155;
+      color: #3d2430;
     }
     .field input {
       width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
+      padding: 9px 11px;
+      border: 1.5px solid #e0cfd5;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: inherit;
+      background: #fffdfb;
     }
     .field input:focus {
       outline: none;
-      border-color: #9f1239;
+      border-color: var(--plum-mid);
+      background: #fff;
     }
     .mode-switch {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 5px;
-      background: #f8f1f3;
-      padding: 4px;
-      border-radius: 10px;
+      background: #f7eef1;
+      padding: 5px;
+      border-radius: 11px;
     }
     .mode-btn {
       border: none;
       background: transparent;
-      padding: 8px 6px;
+      padding: 8px 8px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--muted);
       cursor: pointer;
     }
     .mode-btn.active {
-      background: #9f1239;
+      background: linear-gradient(135deg, #7d3352, #4b1831);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(159, 18, 57, 0.25);
+      box-shadow: 0 2px 8px rgba(75, 24, 49, 0.25);
     }
     .hint {
-      font-size: 11.5px;
-      color: #64748b;
+      font-size: 11px;
+      color: var(--muted);
       margin-top: 5px;
       line-height: 1.4;
     }
     .btn-row {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 15px;
     }
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 13.5px;
+      padding: 10.5px 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
     }
-    .btn-maroon { background: #9f1239; color: #fff; }
-    .btn-dark { background: #2b0916; color: #fff; }
-    .btn-light { background: #f8f1f3; color: #0f172a; border: 1px solid #e2cdd3; }
+    .btn-plum { background: linear-gradient(135deg, #8b3a59, #541d35); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #ebd09b, #cfa65f); color: #2b1420; }
+    .btn-dark { background: #2b1420; color: #fff; }
+    .btn-light { background: #f8f1f3; color: var(--ink); border: 1px solid #e2d0d7; }
 
-    /* Printable Standee Card */
+    /* Printable Boutique Standee Card (Matches Visiting Card) */
     .standee-wrap {
       display: flex;
       justify-content: center;
     }
     .standee {
       width: 420px;
-      background: #fff;
-      border-radius: 24px;
+      max-width: 100%;
+      background: var(--blush);
+      border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 14px 36px rgba(88, 16, 40, 0.14);
-      border: 2px solid #f1e4e8;
+      box-shadow: 0 22px 50px rgba(59, 21, 40, 0.2);
+      border: 1.5px solid rgba(230, 194, 128, 0.65);
       text-align: center;
+      position: relative;
     }
+
+    /* Boutique Rose-Mauve Line-Art Header */
     .standee-top {
       position: relative;
-      background: linear-gradient(135deg, rgba(43, 9, 22, 0.8) 0%, rgba(159, 18, 57, 0.88) 100%), url("assets/boutique.jpg");
-      background-size: cover;
-      background-position: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4b1831 0%, #7d3352 58%, #9f4b6c 100%);
       color: #fff;
-      padding: 24px 20px 20px;
+      padding: 20px 18px 18px 14px;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      border-bottom: 2px solid var(--accent);
+    }
+    .st-blob-tl {
+      position: absolute;
+      top: -55px;
+      left: -45px;
+      width: 185px;
+      height: 165px;
+      border-radius: 48% 52% 64% 36% / 44% 58% 42% 56%;
+      background: rgba(247, 223, 219, 0.14);
+      pointer-events: none;
+    }
+    .st-blob-br {
+      position: absolute;
+      bottom: -60px;
+      right: -45px;
+      width: 175px;
+      height: 155px;
+      border-radius: 62% 38% 46% 54% / 58% 42% 58% 42%;
+      background: rgba(247, 223, 219, 0.14);
+      pointer-events: none;
+    }
+    .st-inner-line {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+    .st-art {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .st-art svg {
+      width: 102px;
+      height: 140px;
+      overflow: visible;
+    }
+    .st-text {
+      position: relative;
+      z-index: 2;
     }
     .standee-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.7px;
-      margin-bottom: 8px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
     }
     .standee-top h2 {
-      font-size: 27px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 29px;
       font-weight: 800;
+      line-height: 0.96;
+      color: #fff;
+    }
+    .st-garments {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: #fff7f4;
+      margin-top: 2px;
+    }
+    .st-rule {
+      width: 56px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 7px 0 6px;
     }
     .standee-top .tagline {
-      font-size: 12px;
-      opacity: 0.92;
-      margin-top: 3px;
-      font-weight: 600;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
     }
     .standee-top .loc {
-      font-size: 12px;
-      opacity: 0.82;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.85);
       margin-top: 2px;
+      line-height: 1.3;
     }
+
+    /* Soft Blush Body */
     .standee-body {
-      padding: 22px 24px 24px;
+      padding: 20px 22px 22px;
+      position: relative;
+      background: var(--blush);
+    }
+    .b-wave-br {
+      position: absolute;
+      bottom: -70px;
+      right: -55px;
+      width: 195px;
+      height: 175px;
+      border-radius: 60% 40% 52% 48% / 44% 58% 42% 56%;
+      background: #9d4e6b;
+      opacity: 0.12;
+      pointer-events: none;
     }
     .google-stars {
-      font-size: 26px;
-      color: #f59e0b;
+      font-size: 25px;
+      color: #d97706;
       letter-spacing: 3px;
       margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
     }
     .cta-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      color: #111827;
+      color: var(--plum-deep);
+      position: relative;
+      z-index: 2;
     }
     .cta-hindi {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #9f1239;
+      color: var(--plum-mid);
       margin-top: 2px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 2;
     }
     .qr-box {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       padding: 14px;
       background: #fff;
-      border: 3px solid #2b0916;
+      border: 2.5px solid var(--plum-deep);
       border-radius: 18px;
-      box-shadow: 0 8px 20px rgba(88, 16, 40, 0.1);
+      box-shadow: 0 10px 24px rgba(59, 21, 40, 0.12);
       margin-bottom: 14px;
     }
     #qrcode {
@@ -201,8 +307,10 @@
       justify-content: center;
     }
     .standee-steps {
-      background: #fff9fa;
-      border: 1px solid #f1e4e8;
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
       text-align: left;
@@ -216,12 +324,13 @@
       align-items: center;
       gap: 8px;
       font-weight: 600;
+      color: var(--ink);
     }
     .s-num {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #9f1239;
+      background: linear-gradient(135deg, #7d3352, #4b1831);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -231,10 +340,12 @@
       flex-shrink: 0;
     }
     .standee-footer {
-      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+      margin-top: 13px;
       font-size: 11.5px;
-      color: #64748b;
-      font-weight: 600;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     @media print {
@@ -243,8 +354,8 @@
       .layout { display: block; }
       .standee {
         box-shadow: none;
-        margin: 12px auto;
-        border: 2px solid #e2cdd3;
+        margin: 10px auto;
+        border: 1.5px solid #e2cdd3;
       }
     }
   </style>
@@ -254,7 +365,7 @@
     <!-- Left: Controls -->
     <aside class="panel">
       <h1>QR Standee Setup</h1>
-      <p class="sub">Apne showroom billing counter par lagane ke liye Sheetal Garments ka Review QR poster yahan se banayein aur print karein.</p>
+      <p class="sub">Billing counter ke liye Sheetal Garments ka matching boutique QR standee banayein aur PDF / PNG download karein.</p>
 
       <div class="field">
         <label>QR Code Type</label>
@@ -262,6 +373,7 @@
           <button type="button" class="mode-btn active" data-qr-mode="picker">Review Picker</button>
           <button type="button" class="mode-btn" data-qr-mode="direct">Google Link</button>
           <button type="button" class="mode-btn" data-qr-mode="instagram">Instagram QR</button>
+          <button type="button" class="mode-btn" data-qr-mode="connect">Connect Card</button>
         </div>
         <p class="hint" id="mode-hint">
           Recommended: Customer ko ready-made comments dikhenge jinhe 1 tap mein copy karke Google par paste kar sakte hain.
@@ -269,48 +381,75 @@
       </div>
 
       <div class="field" id="page-url-field">
-        <label for="page-url">1. Review Page URL (Jahan website host ki hai)</label>
+        <label for="page-url">1. Review / Connect Page URL</label>
         <input id="page-url" type="url" placeholder="https://sheetalgramentsqr.vercel.app/index.html" />
-        <p class="hint">
-          Note: Customer ke phone se scan karne ke liye is folder ko Vercel / Netlify par live karein aur uska link yahan dalein.
-        </p>
       </div>
 
       <div class="field" id="google-url-field">
         <label for="google-url">2. Google "Ask for Reviews" Link</label>
         <input id="google-url" type="url" placeholder="https://g.page/r/CarA6xLDN1tqEAE/review" />
-        <p class="hint">
-          Aapka direct Google Review link (<code>https://g.page/r/CarA6xLDN1tqEAE/review</code>) already set hai.
-        </p>
       </div>
 
       <div class="field" id="insta-url-field">
-        <label for="insta-url">3. Instagram Profile Link (Instagram QR ke liye)</label>
+        <label for="insta-url">3. Instagram Profile Link</label>
         <input id="insta-url" type="url" placeholder="https://www.instagram.com/sheetalgarmentsdeoria" />
-        <p class="hint">
-          Aapka Instagram link (<code>@sheetalgarmentsdeoria</code>) already set hai.
-        </p>
       </div>
 
       <div class="btn-row">
-        <button id="generate-btn" class="btn btn-maroon" type="button">🔄 Update QR Code</button>
-        <button id="download-standee-btn" class="btn btn-dark" type="button">🖼️ Download Full Standee PNG</button>
-        <button id="print-btn" class="btn btn-light" type="button">🖨️ Print / Save Standee PDF</button>
-        <button id="download-btn" class="btn btn-light" type="button">⬇️ Download QR Only (PNG)</button>
-        <a id="test-link" href="index.html" target="_blank" class="btn btn-light">👀 Preview Customer Page</a>
+        <button id="generate-btn" class="btn btn-plum" type="button">🔄 Update QR Code</button>
+        <button id="download-pdf-btn" class="btn btn-plum" type="button">📄 Download Standee PDF</button>
+        <button id="download-standee-btn" class="btn btn-gold" type="button">🖼️ Download Full Standee PNG</button>
+        <button id="download-btn" class="btn btn-dark" type="button">⬇️ Download QR Only (PNG)</button>
+        <button id="print-btn" class="btn btn-light" type="button">🖨️ Browser Print Dialog</button>
+        <a id="test-link" href="index.html" target="_blank" class="btn btn-light">👀 Preview Target Page</a>
       </div>
     </aside>
 
-    <!-- Right: Printable Standee -->
+    <!-- Right: Printable Boutique Standee -->
     <main class="standee-wrap">
       <div class="standee">
         <div class="standee-top">
-          <div class="standee-badge">ETHNIC &amp; CASUAL WOMEN’S WEAR</div>
-          <h2>Sheetal Garments</h2>
-          <div class="tagline">Ethnic &amp; Casual Women’s Wear</div>
-          <div class="loc" id="standee-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</div>
+          <div class="st-blob-tl"></div>
+          <div class="st-blob-br"></div>
+          <div class="st-inner-line"></div>
+
+          <div class="st-art" aria-hidden="true">
+            <svg viewBox="0 0 200 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 225 C 32 165, 18 115, 58 72 C 94 34, 152 44, 168 88" stroke="#f3dcd8" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="4 4"/>
+              <path d="M16 205 C 48 195, 148 215, 178 178" stroke="#e6c280" stroke-opacity="0.35" stroke-width="1.2"/>
+              <line x1="100" y1="168" x2="100" y2="236" stroke="#e6c280" stroke-width="2" stroke-linecap="round"/>
+              <path d="M100 228 L76 246 M100 228 L124 246 M100 228 L100 249" stroke="#e6c280" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="100" cy="228" r="3" fill="#e6c280"/>
+              <circle cx="100" cy="24" r="4" stroke="#e6c280" stroke-width="1.6" fill="#f7ece8" fill-opacity="0.25"/>
+              <path d="M93 30 Q100 34 107 30 L106 43 Q100 46 94 43 Z" stroke="#fff5f2" stroke-width="1.5" fill="rgba(255,245,242,0.1)"/>
+              <path d="M94 43 C74 47, 63 54, 66 67 C69 80, 79 92, 82 104 C84 111, 80 116, 76 122 L124 122 C120 116, 116 111, 118 104 C121 92, 131 80, 134 67 C137 54, 126 47, 106 43"
+                    stroke="#fff5f2" stroke-width="1.8" fill="rgba(255, 245, 242, 0.12)" stroke-linejoin="round"/>
+              <path d="M100 45 L100 120" stroke="#e6c280" stroke-opacity="0.7" stroke-width="1.1"/>
+              <path d="M84 53 C87 72, 89 92, 87 118" stroke="#f7ece8" stroke-opacity="0.55" stroke-width="1"/>
+              <path d="M116 53 C113 72, 111 92, 113 118" stroke="#f7ece8" stroke-opacity="0.55" stroke-width="1"/>
+              <path d="M81 107 Q100 113 119 107" stroke="#e6c280" stroke-width="2" stroke-linecap="round"/>
+              <path d="M76 122 C63 145, 49 175, 44 205 C65 212, 83 208, 100 212 C117 208, 135 212, 156 205 C151 175, 137 145, 124 122"
+                    stroke="#fff5f2" stroke-width="1.8" fill="rgba(255, 245, 242, 0.14)" stroke-linejoin="round"/>
+              <path d="M86 122 C80 155, 72 182, 68 208" stroke="#f3dcd8" stroke-opacity="0.65" stroke-width="1.1"/>
+              <path d="M100 122 C100 155, 100 185, 100 211" stroke="#e6c280" stroke-opacity="0.65" stroke-width="1.1"/>
+              <path d="M114 122 C120 155, 128 182, 132 208" stroke="#f3dcd8" stroke-opacity="0.65" stroke-width="1.1"/>
+              <path d="M74 52 C60 72, 54 96, 62 126 C66 142, 56 164, 42 182" stroke="#e6c280" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M148 54 L150 60 L156 62 L150 64 L148 70 L146 64 L140 62 L146 60 Z" fill="#e6c280" fill-opacity="0.85"/>
+            </svg>
+          </div>
+
+          <div class="st-text">
+            <div class="standee-badge">Women’s Boutique</div>
+            <h2>Sheetal</h2>
+            <div class="st-garments">Garments</div>
+            <div class="st-rule"></div>
+            <div class="tagline">Ethnic &amp; Casual Women’s Wear</div>
+            <div class="loc" id="standee-loc">Raghav Nagar, Deoria, UP 274001</div>
+          </div>
         </div>
+
         <div class="standee-body">
+          <div class="b-wave-br"></div>
           <div class="google-stars" id="standee-stars">★★★★★</div>
           <div class="cta-title" id="standee-title">Scan &amp; Review Us on Google</div>
           <div class="cta-hindi" id="standee-hindi">स्कैन करें और 10 सेकंड में अपना रिव्यू दें</div>
@@ -335,6 +474,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="config.js"></script>
   <script>
     (function () {
@@ -354,9 +494,9 @@
 
       let qrMode = "picker";
 
-      // Default page URL based on current location
-      const defaultPageUrl = window.location.href.replace(/qr-stand\.html.*$/, "index.html");
-      pageUrlInput.value = defaultPageUrl;
+      const defaultReviewUrl = window.location.href.replace(/qr-stand\.html.*$/, "index.html");
+      const defaultCardUrl = window.location.href.replace(/qr-stand\.html.*$/, "card.html");
+      pageUrlInput.value = defaultReviewUrl;
 
       if (window.APP_CONFIG && window.APP_CONFIG.googleReviewUrl) {
         googleUrlInput.value = window.APP_CONFIG.googleReviewUrl;
@@ -369,11 +509,14 @@
         if (qrMode === "instagram") {
           return instaUrlInput.value.trim() || "https://www.instagram.com/sheetalgarmentsdeoria";
         }
+        if (qrMode === "connect") {
+          return pageUrlInput.value.trim() || defaultCardUrl;
+        }
         const gUrl = googleUrlInput.value.trim();
         if (qrMode === "direct") {
-          return gUrl || defaultPageUrl;
+          return gUrl || defaultReviewUrl;
         }
-        let base = pageUrlInput.value.trim() || defaultPageUrl;
+        let base = pageUrlInput.value.trim() || defaultReviewUrl;
         if (gUrl) {
           const sep = base.includes("?") ? "&" : "?";
           base += sep + "reviewUrl=" + encodeURIComponent(gUrl);
@@ -387,26 +530,44 @@
           pageUrlField.style.opacity = "0.5";
           googleUrlField.style.opacity = "0.5";
           instaUrlField.style.opacity = "1";
-          standeeStars.textContent = "📸 @sheetalgarmentsdeoria";
+          standeeStars.textContent = "@sheetalgarmentsdeoria";
           standeeStars.style.fontSize = "15px";
+          standeeStars.style.fontWeight = "800";
           standeeStars.style.letterSpacing = "0.3px";
           standeeStars.style.color = "#c13584";
           standeeTitle.textContent = "Follow Us on Instagram";
-          standeeHindi.textContent = "नए एथनिक और पार्टी वियर कलेक्शन देखें";
+          standeeHindi.textContent = "नए एथनिक और कैजुअल कलेक्शन देखें";
           standeeSteps.innerHTML = `
             <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
             <div><span class="s-num">2</span> Instagram पर @sheetalgarmentsdeoria खोलें</div>
             <div><span class="s-num">3</span> Follow करें और लेटेस्ट डिज़ाइन व ऑफर्स देखें</div>
           `;
+        } else if (qrMode === "connect") {
+          modeHint.textContent = "Connect Card Mode: Customer scan karke WhatsApp, Instagram, Call, Enquiry Form aur Maps ek saath khol sakta hai.";
+          pageUrlField.style.opacity = "1";
+          googleUrlField.style.opacity = "0.5";
+          instaUrlField.style.opacity = "0.5";
+          standeeStars.textContent = "WHATSAPP • INSTA • CALL • MAPS";
+          standeeStars.style.fontSize = "11px";
+          standeeStars.style.fontWeight = "800";
+          standeeStars.style.letterSpacing = "1.2px";
+          standeeStars.style.color = "#6d2947";
+          standeeTitle.textContent = "Scan to Connect & Enquire";
+          standeeHindi.textContent = "स्कैन करें — व्हाट्सएप, इंस्टाग्राम और लोकेशन पाएं";
+          standeeSteps.innerHTML = `
+            <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
+            <div><span class="s-num">2</span> WhatsApp, Instagram, Call या Maps चुनें</div>
+            <div><span class="s-num">3</span> सूट, कुर्ती या कैजुअल वियर की Enquiry भेजें</div>
+          `;
         } else if (qrMode === "direct") {
-          modeHint.textContent = "Direct Mode: QR seedhe aapka Google link kholega (bina website host kiye bhi kaam karta hai).";
+          modeHint.textContent = "Direct Mode: QR seedhe aapka Google Review link kholega.";
           pageUrlField.style.opacity = "0.5";
           googleUrlField.style.opacity = "1";
           instaUrlField.style.opacity = "0.5";
           standeeStars.textContent = "★★★★★";
-          standeeStars.style.fontSize = "26px";
+          standeeStars.style.fontSize = "25px";
           standeeStars.style.letterSpacing = "3px";
-          standeeStars.style.color = "#f59e0b";
+          standeeStars.style.color = "#d97706";
           standeeTitle.textContent = "Scan & Review Us on Google";
           standeeHindi.textContent = "स्कैन करें और 10 सेकंड में अपना रिव्यू दें";
           standeeSteps.innerHTML = `
@@ -420,9 +581,9 @@
           googleUrlField.style.opacity = "1";
           instaUrlField.style.opacity = "0.5";
           standeeStars.textContent = "★★★★★";
-          standeeStars.style.fontSize = "26px";
+          standeeStars.style.fontSize = "25px";
           standeeStars.style.letterSpacing = "3px";
-          standeeStars.style.color = "#f59e0b";
+          standeeStars.style.color = "#d97706";
           standeeTitle.textContent = "Scan & Review Us on Google";
           standeeHindi.textContent = "स्कैन करें और 10 सेकंड में अपना रिव्यू दें";
           standeeSteps.innerHTML = `
@@ -445,7 +606,7 @@
           text: finalUrl,
           width: 210,
           height: 210,
-          colorDark: "#111827",
+          colorDark: "#2b1420",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H,
         });
@@ -456,6 +617,11 @@
           document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           qrMode = btn.dataset.qrMode;
+          if (qrMode === "connect") {
+            pageUrlInput.value = defaultCardUrl;
+          } else if (qrMode === "picker") {
+            pageUrlInput.value = defaultReviewUrl;
+          }
           updateStepsText();
           renderQR();
         });
@@ -463,6 +629,7 @@
 
       document.getElementById("generate-btn").addEventListener("click", renderQR);
       document.getElementById("print-btn").addEventListener("click", () => window.print());
+
       document.getElementById("download-standee-btn").addEventListener("click", async () => {
         const card = document.querySelector(".standee");
         if (typeof html2canvas === "undefined" || !card) {
@@ -472,9 +639,27 @@
         const canvas = await html2canvas(card, { scale: 3, useCORS: true });
         const a = document.createElement("a");
         a.href = canvas.toDataURL("image/png");
-        a.download = "sheetal-garments-standee.png";
+        a.download = `sheetal-garments-standee-${qrMode}.png`;
         a.click();
       });
+
+      document.getElementById("download-pdf-btn").addEventListener("click", async () => {
+        const card = document.querySelector(".standee");
+        if (typeof html2canvas === "undefined" || !window.jspdf || !window.jspdf.jsPDF || !card) {
+          window.print();
+          return;
+        }
+        const canvas = await html2canvas(card, { scale: 3, useCORS: true });
+        const imgW = canvas.width;
+        const imgH = canvas.height;
+        const pdfW = 4.2;
+        const pdfH = (imgH * pdfW) / imgW;
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "in", format: [pdfW, pdfH] });
+        pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, pdfW, pdfH, undefined, "FAST");
+        pdf.save(`sheetal-garments-standee-${qrMode}.pdf`);
+      });
+
       document.getElementById("download-btn").addEventListener("click", () => {
         const img = qrContainer.querySelector("img");
         const canvas = qrContainer.querySelector("canvas");
@@ -482,7 +667,7 @@
         if (!dataUrl) return;
         const a = document.createElement("a");
         a.href = dataUrl;
-        a.download = "sheetal-garments-review-qr.png";
+        a.download = `sheetal-garments-qr-${qrMode}.png`;
         a.click();
       });
 
