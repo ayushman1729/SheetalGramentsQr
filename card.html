@@ -355,7 +355,7 @@
       flex-direction: column;
       gap: 9px;
       font-size: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 0;
     }
     .detail-row {
       display: flex;
@@ -513,7 +513,7 @@
       <section class="enquiry-card" aria-label="Customer enquiry form">
         <div class="enquiry-head">
           <h2>Send Quick Enquiry</h2>
-          <p>सूट, कुर्ती, कॉ-ऑर्ड सेट, कैजुअल या पार्टी वियर के लिए मैसेज भेजें</p>
+          <p>Ask about suits, kurtis, co-ord sets, casual or party wear</p>
         </div>
 
         <div class="cat-chips" id="enq-cats">
@@ -528,7 +528,7 @@
           <div class="form-grid">
             <div class="f-group">
               <label for="enq-name">Your Name *</label>
-              <input id="enq-name" type="text" placeholder="आपका नाम" required />
+              <input id="enq-name" type="text" placeholder="Enter your name" required />
             </div>
             <div class="f-group">
               <label for="enq-phone">Mobile Number *</label>
@@ -536,7 +536,7 @@
             </div>
             <div class="f-group full">
               <label for="enq-msg">Message / Requirement (Optional)</label>
-              <textarea id="enq-msg" placeholder="जैसे: पार्टी वियर सूट, कुर्ती या कैजुअल वियर की रेंज और फोटो भेजें..."></textarea>
+              <textarea id="enq-msg" placeholder="e.g., Share price &amp; photos for ethnic suits, kurtis, or party wear..."></textarea>
             </div>
           </div>
 
@@ -553,7 +553,7 @@
           <span class="review-stars">★★★★★</span>
           <div>
             <strong>Love Our Collection? Rate Us!</strong>
-            <small>10 सेकंड में Google Review दें</small>
+            <small>Share your Google review in 10 seconds</small>
           </div>
         </div>
         <span class="review-arrow">Review →</span>
@@ -579,15 +579,6 @@
             <span id="card-phone"></span>
           </div>
         </div>
-        <div class="detail-row hidden" id="ig-row">
-          <span class="d-ico-box ico-ig" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-          </span>
-          <div>
-            <strong>Instagram</strong>
-            <span id="card-ig-text"></span>
-          </div>
-        </div>
         <div class="detail-row">
           <span class="d-ico-box" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.41l3.29 3.3-1.41 1.41L11 13.24V7h2v5.41z"/></svg>
@@ -598,16 +589,8 @@
           </div>
         </div>
       </div>
-
-      <button id="save-vcf-btn" class="save-vcf-btn" type="button">
-        💾 Save Sheetal Garments Contact
-      </button>
     </div>
   </main>
-
-  <p class="owner-footer">
-    Print 2-Sided Visiting Card? <a href="print-card.html">Open Front &amp; Back Card Designer →</a>
-  </p>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -672,7 +655,7 @@
       }
 
       if (cleanWa) {
-        const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke women ethnic & casual wear collection ke baare me jaankari chahiye.");
+        const waMsg = encodeURIComponent("Hello Sheetal Garments! I would like to enquire about your ethnic & casual women's wear collection.");
         waBtn.href = "https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + waMsg;
       } else {
         waBtn.classList.add("is-pending");
@@ -680,8 +663,6 @@
 
       if (ig.url) {
         igBtn.href = ig.url;
-        document.getElementById("card-ig-text").textContent = ig.label;
-        document.getElementById("ig-row").classList.remove("hidden");
       } else {
         igBtn.classList.add("is-pending");
       }
@@ -689,19 +670,19 @@
       callBtn.addEventListener("click", (e) => {
         if (!cleanPhone) {
           e.preventDefault();
-          showToast("Calling number config.js me add karein");
+          showToast("Please add calling number in config.js");
         }
       });
       waBtn.addEventListener("click", (e) => {
         if (!cleanWa) {
           e.preventDefault();
-          showToast("WhatsApp number config.js me add karein");
+          showToast("Please add WhatsApp number in config.js");
         }
       });
       igBtn.addEventListener("click", (e) => {
         if (!ig.url) {
           e.preventDefault();
-          showToast("Instagram link config.js me add karein");
+          showToast("Please add Instagram link in config.js");
         }
       });
 
@@ -720,7 +701,7 @@
         const phone = document.getElementById("enq-phone").value.trim();
         const msg = document.getElementById("enq-msg").value.trim();
         return [
-          `Namaste *Sheetal Garments*!`,
+          `Hello *Sheetal Garments*!`,
           `*Name:* ${name || "Customer"}`,
           `*Mobile:* ${phone || "-"}`,
           `*Enquiry For:* ${selectedCategory}`,
@@ -751,29 +732,10 @@
         const text = buildEnquiryText();
         await copyText(text);
         if (!cleanWa) {
-          showToast("Enquiry copied! (WhatsApp number config.js me set karein)");
+          showToast("Enquiry copied! (Set WhatsApp number in config.js)");
           return;
         }
         window.open("https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
-      });
-
-      // Save .vcf contact file
-      document.getElementById("save-vcf-btn").addEventListener("click", () => {
-        const lines = [
-          "BEGIN:VCARD",
-          "VERSION:3.0",
-          `FN:${cfg.businessName || "Sheetal Garments"} - Deoria`,
-          `ORG:${cfg.businessName || "Sheetal Garments"}`,
-        ];
-        if (cleanPhone || cleanWa) lines.push(`TEL;TYPE=CELL:${cleanPhone || cleanWa}`);
-        lines.push(`ADR;TYPE=WORK:;;${state.address};;;India`);
-        lines.push(`URL:${window.location.href}`);
-        lines.push("END:VCARD");
-        const blob = new Blob([lines.join("\n")], { type: "text/vcard" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "Sheetal-Garments-Deoria.vcf";
-        a.click();
       });
     })();
   </script>
