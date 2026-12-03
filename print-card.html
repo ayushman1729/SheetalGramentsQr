@@ -150,16 +150,16 @@
       .biz-card { height: 230px; }
     }
 
-    /* ================= FRONT SIDE (Dark Luxury + Real Photo + Name) ================= */
+    /* ================= FRONT SIDE (Vibrant Storefront + Velvet Maroon/Gold Nameplate) ================= */
     .card-front {
-      background: #17040b;
+      background: #1b040c;
       color: #fff;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
       text-align: center;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      border: 1.5px solid rgba(212, 175, 55, 0.85);
     }
     .front-bg-img {
       position: absolute;
@@ -167,118 +167,108 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      opacity: 0.6;
-      filter: contrast(1.06) saturate(1.08);
+      object-position: center 32%;
+      opacity: 0.95;
+      filter: contrast(1.05) saturate(1.08);
     }
     .front-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(23, 4, 11, 0.36) 0%, rgba(23, 4, 11, 0.82) 88%);
+      background: linear-gradient(
+        180deg,
+        rgba(20, 4, 10, 0.08) 0%,
+        rgba(24, 5, 12, 0.28) 38%,
+        rgba(42, 7, 20, 0.88) 64%,
+        rgba(27, 4, 13, 0.98) 100%
+      );
     }
-
-    /* Geometric Corner Accents (inspired by reference card) */
-    .corner-tl,
-    .corner-br {
+    .front-gold-frame {
       position: absolute;
-      width: 110px;
-      height: 110px;
+      inset: 9px;
+      border: 1px solid rgba(243, 229, 171, 0.55);
+      border-radius: 11px;
       z-index: 2;
       pointer-events: none;
-    }
-    .corner-tl {
-      top: -54px;
-      left: -54px;
-      background: linear-gradient(135deg, var(--crimson), var(--gold));
-      transform: rotate(45deg);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55);
-    }
-    .corner-br {
-      bottom: -54px;
-      right: -54px;
-      background: linear-gradient(135deg, var(--gold), var(--crimson));
-      transform: rotate(45deg);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55);
     }
 
     .front-inner {
       position: relative;
       z-index: 3;
-      padding: 18px 28px;
+      width: 100%;
+      padding: 14px 26px 19px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
     }
     .front-pill {
       display: inline-block;
-      border: 1px solid rgba(243, 229, 171, 0.65);
-      background: rgba(23, 4, 11, 0.72);
+      border: 1px solid rgba(243, 229, 171, 0.7);
+      background: rgba(24, 5, 12, 0.78);
       color: var(--gold-light);
-      padding: 3px 11px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
     }
     .front-inner h2 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 34px;
+      font-size: 33px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: #fff;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
-      line-height: 1.1;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+      line-height: 1.08;
     }
     .front-divider {
-      width: 84px;
-      height: 2px;
+      width: 96px;
+      height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1px 0;
     }
     .front-sub {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       color: var(--gold-light);
     }
     .front-loc {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.84);
-      letter-spacing: 0.4px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.3px;
     }
 
-    /* ================= BACK SIDE (Ivory Clean + Real Brand Icons + Big High-Contrast QR) ================= */
+    /* ================= BACK SIDE (Ivory Details Left + Royal Maroon/Gold QR Pod Right) ================= */
     .card-back {
       background: #fffdfb;
       color: var(--ink);
-      border: 1.5px solid #dfc9d0;
+      border: 1.5px solid #d4af37;
       display: grid;
-      grid-template-columns: 1fr 178px;
-      padding: 20px 22px;
-      gap: 16px;
-      align-items: center;
+      grid-template-columns: 1fr 188px;
+      padding: 0;
+      gap: 0;
+      align-items: stretch;
     }
-    .back-corner-bl,
-    .back-corner-tr {
+    .card-back::before {
+      content: "";
       position: absolute;
-      width: 82px;
-      height: 82px;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #9f1239, #d4af37, #6b0f2b);
+      z-index: 4;
+    }
+    .back-hairline {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(180, 134, 29, 0.28);
+      border-radius: 11px;
       pointer-events: none;
-      z-index: 1;
-    }
-    .back-corner-bl {
-      bottom: -46px;
-      left: -46px;
-      background: linear-gradient(135deg, var(--maroon), var(--crimson));
-      transform: rotate(45deg);
-    }
-    .back-corner-tr {
-      top: -46px;
-      right: -46px;
-      background: linear-gradient(135deg, var(--gold), var(--crimson));
-      transform: rotate(45deg);
+      z-index: 3;
     }
 
     .back-details-col {
@@ -286,26 +276,27 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: center;
+      gap: 9px;
       min-width: 0;
-      padding-right: 10px;
+      padding: 20px 18px 20px 24px;
     }
     .back-brand-head {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 8px;
+      padding-bottom: 9px;
       border-bottom: 1.5px solid #eedbe2;
       margin-bottom: 2px;
     }
     .back-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--gold);
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(107, 15, 43, 0.15);
+      box-shadow: 0 3px 10px rgba(107, 15, 43, 0.16);
     }
     .back-thumb img {
       width: 100%;
@@ -315,28 +306,39 @@
     }
     .back-brand-text h3 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--maroon);
       line-height: 1.1;
     }
     .back-brand-text span {
       display: block;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: #b45309;
+      color: #9a6b00;
       margin-top: 2px;
+    }
+    .back-hours-pill {
+      display: inline-block;
+      margin-top: 3px;
+      background: #fdf2f4;
+      border: 1px solid #f2cfd9;
+      color: var(--maroon);
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .b-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: #211419;
-      font-weight: 600;
+      gap: 9px;
+      font-size: 11.5px;
+      color: #1f1217;
+      font-weight: 700;
       line-height: 1.25;
     }
     .b-ico {
@@ -348,7 +350,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
     .b-ico svg {
       width: 13px;
@@ -357,7 +359,6 @@
     }
     .b-ico.ico-call { background: linear-gradient(135deg, #9f1239, #6b0f2b); }
     .b-ico.ico-wa   { background: linear-gradient(135deg, #25d366, #128c7e); }
-    .b-ico.ico-ig   { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
     .b-ico.ico-loc  { background: linear-gradient(135deg, #ea4335, #c5221f); }
 
     .b-row span.txt {
@@ -371,31 +372,34 @@
     .b-row.wrap-row span.txt {
       white-space: normal;
       font-size: 10px;
-      line-height: 1.3;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #3a2a30;
     }
 
     .back-qr-wrap {
       position: relative;
       z-index: 2;
-      border-left: 2px solid #eedbe2;
-      padding-left: 16px;
+      background: linear-gradient(160deg, #240712 0%, #5c0d26 58%, #7d1134 100%);
+      border-left: 2.5px solid var(--gold);
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       height: 100%;
     }
     .back-qr-box {
       padding: 8px;
       background: #ffffff;
-      border: 2.5px solid #210610;
-      border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(33, 6, 16, 0.14);
+      border: 2px solid var(--gold);
+      border-radius: 13px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
     #back-qrcode {
-      width: 136px;
-      height: 136px;
+      width: 132px;
+      height: 132px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -403,42 +407,45 @@
     .qr-caption {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: var(--maroon);
+      color: var(--gold-light);
       text-align: center;
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .qr-subcaption {
       font-size: 8.5px;
       font-weight: 600;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.85);
       text-align: center;
       margin-top: -4px;
     }
 
     @media (max-width: 560px) {
+      .front-inner { padding: 10px 14px 13px; gap: 3px; }
+      .front-pill { font-size: 7.5px; padding: 2px 8px; }
+      .front-inner h2 { font-size: 24px; }
+      .front-sub { font-size: 8.5px; }
+      .front-loc { font-size: 8px; }
       .card-back {
-        grid-template-columns: 1fr 124px;
-        padding: 12px 14px;
-        gap: 10px;
+        grid-template-columns: 1fr 130px;
       }
-      .back-details-col { gap: 5px; padding-right: 4px; }
+      .back-details-col { gap: 5px; padding: 12px 10px 12px 14px; }
       .back-brand-head { gap: 7px; padding-bottom: 5px; }
       .back-thumb { width: 34px; height: 34px; border-radius: 8px; }
       .back-brand-text h3 { font-size: 14px; }
-      .back-brand-text span { font-size: 8px; }
-      .back-qr-wrap { padding-left: 10px; gap: 4px; }
+      .back-brand-text span { font-size: 7.5px; }
+      .back-hours-pill { font-size: 7px; padding: 1px 5px; }
+      .back-qr-wrap { padding: 10px 8px; gap: 4px; }
       .back-qr-box { padding: 5px; border-radius: 10px; }
-      #back-qrcode { width: 96px; height: 96px; }
-      #back-qrcode img, #back-qrcode canvas { width: 96px !important; height: 96px !important; }
+      #back-qrcode { width: 92px; height: 92px; }
+      #back-qrcode img, #back-qrcode canvas { width: 92px !important; height: 92px !important; }
       .b-row { font-size: 9.5px; gap: 6px; }
-      .b-row.wrap-row span.txt { font-size: 8.5px; }
+      .b-row.wrap-row span.txt { font-size: 8px; }
       .b-ico { width: 18px; height: 18px; border-radius: 5px; }
       .b-ico svg { width: 10px; height: 10px; }
       .qr-caption { font-size: 8px; }
       .qr-subcaption { display: none; }
-      .front-inner h2 { font-size: 26px; }
     }
 
     @media print {
@@ -510,8 +517,7 @@
         <div class="biz-card card-front" id="card-front">
           <img id="front-bg-img" class="front-bg-img" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
           <div class="front-vignette"></div>
-          <div class="corner-tl"></div>
-          <div class="corner-br"></div>
+          <div class="front-gold-frame"></div>
 
           <div class="front-inner">
             <span class="front-pill">Women Ethnic &amp; Bridal Boutique</span>
@@ -527,8 +533,7 @@
       <div class="card-block">
         <span class="side-label">Back Side (Peeche Details + Big QR Code)</span>
         <div class="biz-card card-back" id="card-back">
-          <div class="back-corner-bl"></div>
-          <div class="back-corner-tr"></div>
+          <div class="back-hairline"></div>
 
           <div class="back-details-col">
             <div class="back-brand-head">
@@ -537,7 +542,8 @@
               </div>
               <div class="back-brand-text">
                 <h3 id="back-biz-name">Sheetal Garments</h3>
-                <span>Bridal Lehenga &amp; Women Ethnic • 9 AM – 9 PM</span>
+                <span>Bridal Lehenga &amp; Women Ethnic</span>
+                <div class="back-hours-pill">Open Daily • 9:00 AM – 9:00 PM</div>
               </div>
             </div>
 
@@ -646,8 +652,8 @@
         if (typeof QRCode !== "undefined") {
           new QRCode(qrBox, {
             text: targetUrl,
-            width: 136,
-            height: 136,
+            width: 132,
+            height: 132,
             colorDark: "#210610",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M,
