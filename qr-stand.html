@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Standee Generator | Sheetal Garments - Deoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: #fdf8f6;
+      color: #0f172a;
+      padding: 20px;
+    }
+    .layout {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(88, 16, 40, 0.06);
+      border: 1px solid #f1e4e8;
+    }
+    .panel h1 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #6b0f2b;
+    }
+    .panel p.sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #9f1239;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f8f1f3;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #9f1239;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(159, 18, 57, 0.25);
+    }
+    .hint {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-maroon { background: #9f1239; color: #fff; }
+    .btn-dark { background: #2b0916; color: #fff; }
+    .btn-light { background: #f8f1f3; color: #0f172a; border: 1px solid #e2cdd3; }
+
+    /* Printable Standee Card */
+    .standee-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .standee {
+      width: 420px;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(88, 16, 40, 0.14);
+      border: 2px solid #f1e4e8;
+      text-align: center;
+    }
+    .standee-top {
+      position: relative;
+      background: linear-gradient(135deg, rgba(43, 9, 22, 0.8) 0%, rgba(159, 18, 57, 0.88) 100%), url("assets/boutique.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 24px 20px 20px;
+    }
+    .standee-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+    }
+    .standee-top h2 {
+      font-size: 27px;
+      font-weight: 800;
+    }
+    .standee-top .tagline {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .standee-top .loc {
+      font-size: 12px;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+    .standee-body {
+      padding: 22px 24px 24px;
+    }
+    .google-stars {
+      font-size: 26px;
+      color: #f59e0b;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+    .cta-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .cta-hindi {
+      font-size: 14px;
+      font-weight: 700;
+      color: #9f1239;
+      margin-top: 2px;
+      margin-bottom: 16px;
+    }
+    .qr-box {
+      display: inline-flex;
+      padding: 14px;
+      background: #fff;
+      border: 3px solid #2b0916;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(88, 16, 40, 0.1);
+      margin-bottom: 14px;
+    }
+    #qrcode {
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .standee-steps {
+      background: #fff9fa;
+      border: 1px solid #f1e4e8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .standee-steps div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .s-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #9f1239;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .standee-footer {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .panel { display: none; }
+      .layout { display: block; }
+      .standee {
+        box-shadow: none;
+        margin: 12px auto;
+        border: 2px solid #e2cdd3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Left: Controls -->
+    <aside class="panel">
+      <h1>QR Standee Setup</h1>
+      <p class="sub">Apne showroom billing counter par lagane ke liye Sheetal Garments ka Review QR poster yahan se banayein aur print karein.</p>
+
+      <div class="field">
+        <label>QR Code Type</label>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-qr-mode="picker">Comment Picker Page</button>
+          <button type="button" class="mode-btn" data-qr-mode="direct">Direct Google Link</button>
+        </div>
+        <p class="hint" id="mode-hint">
+          Recommended: Customer ko ready-made comments dikhenge jinhe 1 tap mein copy karke Google par paste kar sakte hain.
+        </p>
+      </div>
+
+      <div class="field" id="page-url-field">
+        <label for="page-url">1. Review Page URL (Jahan website host ki hai)</label>
+        <input id="page-url" type="url" placeholder="https://sheetalgarments.netlify.app" />
+        <p class="hint">
+          Note: Customer ke phone se scan karne ke liye is folder ko Netlify / Vercel / GitHub Pages par free host karein aur uska link yahan dalein.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="google-url">2. Google "Ask for Reviews" Link</label>
+        <input id="google-url" type="url" placeholder="https://g.page/r/CarA6xLDN1tqEAE/review" />
+        <p class="hint">
+          Aapka direct Google Review link (<code>https://g.page/r/CarA6xLDN1tqEAE/review</code>) already set hai.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button id="generate-btn" class="btn btn-maroon" type="button">🔄 Update QR Code</button>
+        <button id="download-standee-btn" class="btn btn-dark" type="button">🖼️ Download Full Standee PNG</button>
+        <button id="print-btn" class="btn btn-light" type="button">🖨️ Print / Save Standee PDF</button>
+        <button id="download-btn" class="btn btn-light" type="button">⬇️ Download QR Only (PNG)</button>
+        <a id="test-link" href="index.html" target="_blank" class="btn btn-light">👀 Preview Customer Page</a>
+      </div>
+    </aside>
+
+    <!-- Right: Printable Standee -->
+    <main class="standee-wrap">
+      <div class="standee">
+        <div class="standee-top">
+          <div class="standee-badge">WOMEN ETHNIC &amp; BRIDAL WEAR</div>
+          <h2>Sheetal Garments</h2>
+          <div class="tagline">Women Clothing • Ethnic Wear • Designer Bridal Lehenga</div>
+          <div class="loc">Deoria, Uttar Pradesh</div>
+        </div>
+        <div class="standee-body">
+          <div class="google-stars">★★★★★</div>
+          <div class="cta-title">Scan &amp; Review Us on Google</div>
+          <div class="cta-hindi">स्कैन करें और 10 सेकंड में अपना रिव्यू दें</div>
+
+          <div class="qr-box">
+            <div id="qrcode"></div>
+          </div>
+
+          <div class="standee-steps" id="standee-steps">
+            <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
+            <div><span class="s-num">2</span> स्क्रीन पर दिख रहे अच्छे Comments में से एक चुनें</div>
+            <div><span class="s-num">3</span> "Post on Google" दबाएं और Paste करके Submit करें</div>
+          </div>
+
+          <div class="standee-footer">
+            Thank you for shopping at Sheetal Garments! 🙏
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const pageUrlInput = document.getElementById("page-url");
+      const googleUrlInput = document.getElementById("google-url");
+      const pageUrlField = document.getElementById("page-url-field");
+      const modeHint = document.getElementById("mode-hint");
+      const standeeSteps = document.getElementById("standee-steps");
+      const qrContainer = document.getElementById("qrcode");
+      const testLink = document.getElementById("test-link");
+
+      let qrMode = "picker";
+
+      // Default page URL based on current location
+      const defaultPageUrl = window.location.href.replace(/qr-stand\.html.*$/, "index.html");
+      pageUrlInput.value = defaultPageUrl;
+
+      if (window.APP_CONFIG && window.APP_CONFIG.googleReviewUrl) {
+        googleUrlInput.value = window.APP_CONFIG.googleReviewUrl;
+      }
+
+      function buildFinalUrl() {
+        const gUrl = googleUrlInput.value.trim();
+        if (qrMode === "direct") {
+          return gUrl || defaultPageUrl;
+        }
+        let base = pageUrlInput.value.trim() || defaultPageUrl;
+        if (gUrl) {
+          const sep = base.includes("?") ? "&" : "?";
+          base += sep + "reviewUrl=" + encodeURIComponent(gUrl);
+        }
+        return base;
+      }
+
+      function updateStepsText() {
+        if (qrMode === "direct") {
+          modeHint.textContent = "Direct Mode: QR seedhe aapka Google link kholega (bina website host kiye bhi kaam karta hai).";
+          pageUrlField.style.opacity = "0.5";
+          standeeSteps.innerHTML = `
+            <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
+            <div><span class="s-num">2</span> Google पर जाकर 5 Stars (★★★★★) चुनें</div>
+            <div><span class="s-num">3</span> अपना अनुभव लिखें और Submit करें</div>
+          `;
+        } else {
+          modeHint.textContent = "Recommended: Customer ko ready-made comments dikhenge jinhe 1 tap mein copy karke Google par paste kar sakte hain.";
+          pageUrlField.style.opacity = "1";
+          standeeSteps.innerHTML = `
+            <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
+            <div><span class="s-num">2</span> स्क्रीन पर दिख रहे अच्छे Comments में से एक चुनें</div>
+            <div><span class="s-num">3</span> "Post on Google" दबाएं और Paste करके Submit करें</div>
+          `;
+        }
+      }
+
+      function renderQR() {
+        const finalUrl = buildFinalUrl();
+        testLink.href = finalUrl;
+        qrContainer.innerHTML = "";
+        if (typeof QRCode === "undefined") {
+          qrContainer.innerHTML = '<p style="font-size:12px;color:#dc2626;padding:12px;">Internet required to load QR generator library.</p>';
+          return;
+        }
+        new QRCode(qrContainer, {
+          text: finalUrl,
+          width: 210,
+          height: 210,
+          colorDark: "#111827",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      }
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          qrMode = btn.dataset.qrMode;
+          updateStepsText();
+          renderQR();
+        });
+      });
+
+      document.getElementById("generate-btn").addEventListener("click", renderQR);
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+      document.getElementById("download-standee-btn").addEventListener("click", async () => {
+        const card = document.querySelector(".standee");
+        if (typeof html2canvas === "undefined" || !card) {
+          window.print();
+          return;
+        }
+        const canvas = await html2canvas(card, { scale: 3, useCORS: true });
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "sheetal-garments-standee.png";
+        a.click();
+      });
+      document.getElementById("download-btn").addEventListener("click", () => {
+        const img = qrContainer.querySelector("img");
+        const canvas = qrContainer.querySelector("canvas");
+        const dataUrl = canvas ? canvas.toDataURL("image/png") : img ? img.src : null;
+        if (!dataUrl) return;
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "sheetal-garments-review-qr.png";
+        a.click();
+      });
+
+      updateStepsText();
+      renderQR();
+    })();
+  </script>
+</body>
+</html>
