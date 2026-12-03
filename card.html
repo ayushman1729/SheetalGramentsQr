@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Visiting Card | Sheetal Garments - Deoria</title>
-  <meta name="description" content="Connect with Sheetal Garments, Deoria — WhatsApp, Instagram, Call, Location & Designer Bridal Lehenga Boutique." />
+  <title>Sheetal Garments | Connect, Enquiry &amp; Boutique Showcase</title>
+  <meta name="description" content="Connect with Sheetal Garments, Deoria — Send Bridal Lehenga & Ethnic Wear enquiries, chat on WhatsApp, follow on Instagram, call or get showroom directions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -27,106 +27,26 @@
       background: radial-gradient(circle at top, #4a0d23 0%, #1d060e 65%, #120308 100%);
       color: var(--ink);
       min-height: 100vh;
-      padding: 20px 14px 44px;
+      padding: 16px 12px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    /* Top Control Bar (Excluded in Print & PNG) */
-    .top-tools {
-      width: 100%;
-      max-width: 430px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .tool-btn {
-      border: 1px solid rgba(243, 229, 171, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .tool-btn:active { transform: scale(0.97); }
-    .tool-btn.primary {
-      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
-      border-color: #f3e5ab;
-      color: #240712;
-    }
-
-    /* Quick Edit Drawer */
-    .edit-drawer {
-      width: 100%;
-      max-width: 430px;
-      background: rgba(255, 252, 249, 0.98);
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 14px 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    .edit-drawer.hidden { display: none; }
-    .edit-drawer h3 {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--maroon);
-      margin-bottom: 10px;
-    }
-    .edit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .edit-field { display: flex; flex-direction: column; gap: 3px; }
-    .edit-field.full { grid-column: 1 / -1; }
-    .edit-field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .edit-field input {
-      border: 1px solid #d6c5cb;
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 12.5px;
-      font-family: inherit;
-    }
-    .edit-apply-btn {
-      margin-top: 10px;
-      width: 100%;
-      border: none;
-      background: var(--maroon);
-      color: #fff;
-      padding: 9px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Luxury Digital Visiting Card */
+    /* Main Mobile Connect Card */
     .vcard {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: var(--cream);
       border-radius: 26px;
       overflow: hidden;
       border: 2px solid rgba(212, 175, 55, 0.72);
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(212, 175, 55, 0.14);
-      position: relative;
     }
 
-    /* Card Front Showcase Photo (Clean & Unobscured) */
+    /* Clean Storefront Showcase */
     .card-photo-frame {
-      position: relative;
       background: #14040a;
       padding: 12px 12px 0;
     }
@@ -134,7 +54,7 @@
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      height: 175px;
+      height: 180px;
       border: 1.5px solid rgba(212, 175, 55, 0.65);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
@@ -149,7 +69,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(24, 7, 13, 0.82);
+      background: rgba(24, 7, 13, 0.84);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(243, 229, 171, 0.55);
       color: var(--gold-light);
@@ -161,13 +81,12 @@
       text-transform: uppercase;
     }
 
-    /* Royal Crest Header Plate */
+    /* Royal Crest Plate */
     .crest-plate {
       background: linear-gradient(145deg, #240712 0%, #5e0d27 55%, #881337 100%);
       color: #fff;
       text-align: center;
       padding: 16px 18px 18px;
-      position: relative;
       border-bottom: 2px solid var(--gold);
     }
     .crest-plate h1 {
@@ -176,10 +95,9 @@
       font-weight: 800;
       letter-spacing: 0.6px;
       color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
     .gold-rule {
-      width: 72px;
+      width: 76px;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 6px auto 7px;
@@ -188,29 +106,28 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--gold-light);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
     }
     .crest-city {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       margin-top: 3px;
     }
 
-    /* Card Body */
     .vcard-body {
       padding: 16px 16px 20px;
     }
 
-    /* Mini Lookbook Strip */
+    /* Lookbook Strip */
     .lookbook-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
     .look-item {
       position: relative;
-      height: 70px;
+      height: 72px;
       border-radius: 12px;
       overflow: hidden;
       border: 1.5px solid #edd9df;
@@ -229,11 +146,10 @@
       font-size: 9.5px;
       font-weight: 700;
       color: #fff;
-      background: linear-gradient(transparent, rgba(24, 7, 13, 0.85));
+      background: linear-gradient(transparent, rgba(24, 7, 13, 0.86));
       text-align: center;
     }
 
-    /* Section Label */
     .sec-label {
       font-size: 10.5px;
       font-weight: 800;
@@ -244,12 +160,12 @@
       margin-bottom: 9px;
     }
 
-    /* Premium Connect Grid (WhatsApp, Insta, Call, Location) */
+    /* 1-Tap Connect Grid */
     .connect-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .conn-btn {
       display: flex;
@@ -267,31 +183,137 @@
       border: 1.5px solid #eee0e4;
       box-shadow: 0 4px 12px rgba(24, 16, 20, 0.05);
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease;
     }
     .conn-btn:active { transform: scale(0.96); }
     .conn-ico {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
     }
-    .conn-ico svg { width: 18px; height: 18px; fill: currentColor; }
+    .conn-ico svg { width: 19px; height: 19px; fill: currentColor; }
 
     .conn-wa .conn-ico { background: linear-gradient(135deg, #25d366, #128c7e); }
     .conn-ig .conn-ico { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
     .conn-call .conn-ico { background: linear-gradient(135deg, #9f1239, #6b0f2b); }
     .conn-loc .conn-ico { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .conn-btn.is-pending { opacity: 0.72; border-style: dashed; }
 
-    .conn-btn.is-pending {
-      opacity: 0.72;
-      border-style: dashed;
+    /* Customer Enquiry Form Card */
+    .enquiry-card {
+      background: #fff;
+      border: 1.5px solid #ead4dc;
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 13px;
+      box-shadow: 0 6px 20px rgba(107, 15, 43, 0.06);
+    }
+    .enquiry-head {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .enquiry-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+    .enquiry-head p {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* Full-width Google Review CTA */
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-chip {
+      border: 1px solid #e7d2da;
+      background: #fff9fa;
+      color: var(--maroon);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-chip.active {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .f-group.full { grid-column: 1 / -1; }
+    .f-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .f-group input,
+    .f-group textarea {
+      width: 100%;
+      border: 1.5px solid #e5d4da;
+      background: #fffdfb;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .f-group input:focus,
+    .f-group textarea:focus {
+      border-color: var(--crimson);
+      background: #fff;
+    }
+    .f-group textarea { resize: vertical; min-height: 66px; }
+
+    .enquiry-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-send-wa {
+      flex: 1;
+      border: none;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #fff;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+    .btn-copy-enq {
+      border: 1.5px solid #e5d4da;
+      background: #fff8f9;
+      color: var(--maroon);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Google Review Banner */
     .review-banner-btn {
       display: flex;
       align-items: center;
@@ -301,7 +323,7 @@
       border: 1.5px solid rgba(212, 175, 55, 0.75);
       border-radius: 14px;
       padding: 10px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       color: var(--ink);
     }
     .review-banner-left {
@@ -312,11 +334,7 @@
     .review-stars { color: #d97706; font-size: 15px; }
     .review-banner-left strong { display: block; font-size: 12.5px; color: var(--maroon); }
     .review-banner-left small { display: block; font-size: 10.5px; color: var(--muted); }
-    .review-arrow {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--crimson);
-    }
+    .review-arrow { font-size: 12px; font-weight: 800; color: var(--crimson); }
 
     /* Boutique Info Box */
     .details-box {
@@ -346,81 +364,9 @@
     }
     .hidden { display: none !important; }
 
-    /* Specialty Chips */
-    .services-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 15px;
-    }
-    .srv-tag {
-      background: #fdf0f3;
-      color: var(--maroon);
-      border: 1px solid #f3d5de;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 10.5px;
-      font-weight: 600;
-    }
-
-    /* Gold-Framed Scan-to-Connect QR Dock */
-    .qr-strip {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: linear-gradient(135deg, #240712 0%, #5e0d27 100%);
-      color: #fff;
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 12px 13px;
-    }
-    .qr-mini-box {
-      background: #fff;
-      padding: 7px;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      flex-shrink: 0;
-    }
-    #card-qr {
-      width: 94px;
-      height: 94px;
-    }
-    .qr-info h2 {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--gold-light);
-      margin-bottom: 3px;
-    }
-    .qr-info p {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.86);
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-    .qr-switch {
-      display: inline-flex;
-      gap: 5px;
-    }
-    .qr-mode-btn {
-      border: 1px solid rgba(243, 229, 171, 0.35);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .qr-mode-btn.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #240712;
-    }
-
+    /* Save Contact */
     .save-vcf-btn {
       width: 100%;
-      margin-top: 12px;
       border: none;
       background: linear-gradient(135deg, #9f1239 0%, #6b0f2b 100%);
       color: #fff;
@@ -432,7 +378,17 @@
       box-shadow: 0 6px 18px rgba(107, 15, 43, 0.25);
     }
 
-    /* Toast */
+    .owner-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(243, 229, 171, 0.78);
+    }
+    .owner-footer a {
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     .toast {
       position: fixed;
       top: 16px;
@@ -450,57 +406,11 @@
       transition: all 0.22s ease;
       z-index: 200;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .top-tools, .edit-drawer, .qr-switch, .save-vcf-btn { display: none !important; }
-      .vcard { box-shadow: none; border: 2px solid #d4af37; margin: 12px auto; }
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <!-- Tools -->
-  <div class="top-tools">
-    <button id="download-card-btn" class="tool-btn primary" type="button">🖼️ Download Card PNG</button>
-    <button id="print-card-btn" class="tool-btn" type="button">🖨️ Print Card</button>
-    <button id="share-card-btn" class="tool-btn" type="button">📲 Share Card</button>
-    <button id="toggle-edit-btn" class="tool-btn" type="button">⚙️ Edit Phone / Insta</button>
-  </div>
-
-  <!-- Optional Quick-Customize Drawer -->
-  <section id="edit-drawer" class="edit-drawer hidden">
-    <h3>Customize Contact &amp; Social Links</h3>
-    <div class="edit-grid">
-      <div class="edit-field">
-        <label for="inp-phone">Calling Number</label>
-        <input id="inp-phone" type="tel" placeholder="+91 98XXXXXXXX" />
-      </div>
-      <div class="edit-field">
-        <label for="inp-wa">WhatsApp Number</label>
-        <input id="inp-wa" type="tel" placeholder="+91 98XXXXXXXX" />
-      </div>
-      <div class="edit-field full">
-        <label for="inp-ig">Instagram Handle or Link</label>
-        <input id="inp-ig" type="text" placeholder="@sheetalgarments or https://instagram.com/..." />
-      </div>
-      <div class="edit-field">
-        <label for="inp-addr">Shop Address</label>
-        <input id="inp-addr" type="text" placeholder="Deoria, Uttar Pradesh" />
-      </div>
-      <div class="edit-field">
-        <label for="inp-time">Showroom Timings</label>
-        <input id="inp-time" type="text" placeholder="10:00 AM – 8:30 PM" />
-      </div>
-    </div>
-    <button id="apply-edit-btn" class="edit-apply-btn" type="button">✓ Update Card &amp; QR Preview</button>
-  </section>
-
-  <!-- Main Digital Visiting Card -->
-  <main class="vcard" id="visiting-card">
+  <main class="vcard">
     <!-- Clean Boutique Storefront Photo -->
     <div class="card-photo-frame">
       <div class="card-photo-wrap">
@@ -509,7 +419,7 @@
       </div>
     </div>
 
-    <!-- Royal Maroon & Gold Brand Crest -->
+    <!-- Brand Crest -->
     <header class="crest-plate">
       <h1 id="card-biz-name">Sheetal Garments</h1>
       <div class="gold-rule"></div>
@@ -534,8 +444,8 @@
         </div>
       </div>
 
-      <!-- 1-Tap Scan-to-Connect Hub -->
-      <div class="sec-label">Tap to Connect Instantly</div>
+      <!-- 1-Tap Connect Hub -->
+      <div class="sec-label">Connect With Us</div>
       <div class="connect-grid">
         <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" class="conn-btn conn-wa">
           <span class="conn-ico" aria-hidden="true">
@@ -566,13 +476,51 @@
         </a>
       </div>
 
+      <!-- Customer Enquiry Form -->
+      <section class="enquiry-card" aria-label="Customer enquiry form">
+        <div class="enquiry-head">
+          <h2>Send Quick Enquiry</h2>
+          <p>ब्राइडल लहंगा, सूट, साड़ी या रेट की जानकारी के लिए मैसेज भेजें</p>
+        </div>
+
+        <div class="cat-chips" id="enq-cats">
+          <button type="button" class="cat-chip active" data-cat="Bridal Lehenga">👰 Bridal Lehenga</button>
+          <button type="button" class="cat-chip" data-cat="Women Ethnic Suit">👘 Ethnic Suit</button>
+          <button type="button" class="cat-chip" data-cat="Designer Saree">✨ Designer Saree</button>
+          <button type="button" class="cat-chip" data-cat="Party Wear Gown">👗 Party Gown</button>
+          <button type="button" class="cat-chip" data-cat="Price / Stock Query">💬 Price / Stock</button>
+        </div>
+
+        <form id="enquiry-form">
+          <div class="form-grid">
+            <div class="f-group">
+              <label for="enq-name">Your Name *</label>
+              <input id="enq-name" type="text" placeholder="आपका नाम" required />
+            </div>
+            <div class="f-group">
+              <label for="enq-phone">Mobile Number *</label>
+              <input id="enq-phone" type="tel" placeholder="10-digit number" required />
+            </div>
+            <div class="f-group full">
+              <label for="enq-msg">Message / Requirement (Optional)</label>
+              <textarea id="enq-msg" placeholder="जैसे: शादी के लिए रेड ब्राइडल लहंगे की रेंज और फोटो भेजें..."></textarea>
+            </div>
+          </div>
+
+          <div class="enquiry-actions">
+            <button type="submit" class="btn-send-wa">💬 Send Enquiry on WhatsApp</button>
+            <button type="button" id="copy-enq-btn" class="btn-copy-enq">📋 Copy</button>
+          </div>
+        </form>
+      </section>
+
       <!-- Google Review Banner -->
       <a href="index.html" class="review-banner-btn">
         <div class="review-banner-left">
           <span class="review-stars">★★★★★</span>
           <div>
-            <strong>Rate Us on Google</strong>
-            <small>10 सेकंड में अपना कीमती रिव्यू दें</small>
+            <strong>Love Our Collection? Rate Us!</strong>
+            <small>10 सेकंड में Google Review दें</small>
           </div>
         </div>
         <span class="review-arrow">Review →</span>
@@ -610,40 +558,18 @@
         </div>
       </div>
 
-      <!-- Specialties -->
-      <div class="services-wrap">
-        <span class="srv-tag">👰 Designer Bridal Lehenga</span>
-        <span class="srv-tag">👘 Women Ethnic Wear</span>
-        <span class="srv-tag">👗 Party Wear &amp; Gowns</span>
-        <span class="srv-tag">✨ Designer Sarees &amp; Suits</span>
-        <span class="srv-tag">✂️ Custom Fitting</span>
-      </div>
-
-      <!-- Gold-Framed Scan-to-Connect QR Block -->
-      <div class="qr-strip">
-        <div class="qr-mini-box">
-          <div id="card-qr"></div>
-        </div>
-        <div class="qr-info">
-          <h2 id="qr-title">Scan to Connect 📲</h2>
-          <p id="qr-desc">QR स्कैन करें — WhatsApp, Instagram, Call और Google Location एक साथ पाएं।</p>
-          <div class="qr-switch">
-            <button type="button" class="qr-mode-btn active" data-mode="card">Connect QR</button>
-            <button type="button" class="qr-mode-btn" data-mode="review">Review QR</button>
-          </div>
-        </div>
-      </div>
-
       <button id="save-vcf-btn" class="save-vcf-btn" type="button">
         💾 Save Sheetal Garments Contact
       </button>
     </div>
   </main>
 
+  <p class="owner-footer">
+    Print 2-Sided Visiting Card? <a href="print-card.html">Open Front &amp; Back Card Designer →</a>
+  </p>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="config.js"></script>
   <script>
     (function () {
@@ -681,170 +607,127 @@
         return { url: "https://instagram.com/" + handle, label: "@" + handle };
       }
 
-      const qrBox = document.getElementById("card-qr");
-      const qrTitle = document.getElementById("qr-title");
-      const qrDesc = document.getElementById("qr-desc");
-      let activeQrMode = "card";
+      // Sync Shop Info & Connect Links
+      if (cfg.businessName) document.getElementById("card-biz-name").textContent = cfg.businessName;
+      if (cfg.brandTagline) document.getElementById("card-tagline").textContent = cfg.brandTagline;
+      document.getElementById("card-city").textContent = state.address;
+      document.getElementById("card-address").textContent = state.address;
+      document.getElementById("card-timings").textContent = state.timings;
+      document.getElementById("loc-link").href = cfg.googleProfileUrl || cfg.googleReviewUrl || cfg.fallbackMapsUrl;
 
-      function buildCardUrl() {
-        const base = window.location.href.split("?")[0];
-        const q = new URLSearchParams();
-        if (state.phone && state.phone !== cfg.phone) q.set("phone", state.phone);
-        if (state.whatsapp && state.whatsapp !== state.phone && state.whatsapp !== cfg.whatsapp) q.set("wa", state.whatsapp);
-        if (state.instagram && state.instagram !== cfg.instagramUrl) q.set("ig", state.instagram);
-        if (state.address && state.address !== cfg.address) q.set("addr", state.address);
-        if (state.timings && state.timings !== cfg.timings) q.set("time", state.timings);
-        const qs = q.toString();
-        return qs ? `${base}?${qs}` : base;
+      const cleanPhone = normalizePhone(state.phone);
+      const cleanWa = normalizePhone(state.whatsapp || state.phone);
+      const ig = normalizeInstagram(state.instagram);
+
+      const callBtn = document.getElementById("call-link");
+      const waBtn = document.getElementById("wa-link");
+      const igBtn = document.getElementById("ig-link");
+
+      if (cleanPhone) {
+        callBtn.href = "tel:" + cleanPhone;
+        document.getElementById("card-phone").textContent = state.phone;
+        document.getElementById("phone-row").classList.remove("hidden");
+      } else {
+        callBtn.classList.add("is-pending");
       }
 
-      function renderCardQR(mode) {
-        activeQrMode = mode;
-        qrBox.innerHTML = "";
-        const baseOrigin = window.location.href.replace(/card\.html.*$/, "");
-        const reviewPageUrl = baseOrigin + "index.html";
-        const target = mode === "review" ? reviewPageUrl : buildCardUrl();
-
-        qrTitle.textContent = mode === "review" ? "Scan for Google Review ⭐" : "Scan to Connect 📲";
-        qrDesc.textContent =
-          mode === "review"
-            ? "QR स्कैन करें, अच्छा comment चुनें और 10 सेकंड में Google Review दें।"
-            : "QR स्कैन करें — WhatsApp, Instagram, Call और Google Location एक साथ पाएं।";
-
-        if (typeof QRCode !== "undefined") {
-          new QRCode(qrBox, {
-            text: target,
-            width: 94,
-            height: 94,
-            colorDark: "#240712",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.M,
-          });
-        }
+      if (cleanWa) {
+        const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke bridal / ethnic wear collection ke baare me jaankari chahiye.");
+        waBtn.href = "https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + waMsg;
+      } else {
+        waBtn.classList.add("is-pending");
       }
 
-      function syncCardUI() {
-        if (cfg.businessName) document.getElementById("card-biz-name").textContent = cfg.businessName;
-        if (cfg.brandTagline) document.getElementById("card-tagline").textContent = cfg.brandTagline;
-        document.getElementById("card-city").textContent = state.address;
-        document.getElementById("card-address").textContent = state.address;
-        document.getElementById("card-timings").textContent = state.timings;
-        document.getElementById("loc-link").href = cfg.googleProfileUrl || cfg.googleReviewUrl || cfg.fallbackMapsUrl;
-
-        const cleanPhone = normalizePhone(state.phone);
-        const cleanWa = normalizePhone(state.whatsapp || state.phone);
-        const ig = normalizeInstagram(state.instagram);
-
-        const callBtn = document.getElementById("call-link");
-        const waBtn = document.getElementById("wa-link");
-        const igBtn = document.getElementById("ig-link");
-
-        if (cleanPhone) {
-          callBtn.href = "tel:" + cleanPhone;
-          callBtn.classList.remove("is-pending");
-          document.getElementById("card-phone").textContent = state.phone;
-          document.getElementById("phone-row").classList.remove("hidden");
-        } else {
-          callBtn.href = "#";
-          callBtn.classList.add("is-pending");
-          document.getElementById("phone-row").classList.add("hidden");
-        }
-
-        if (cleanWa) {
-          const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke bridal / ethnic collection ke baare me jaankari chahiye.");
-          waBtn.href = "https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + waMsg;
-          waBtn.classList.remove("is-pending");
-        } else {
-          waBtn.href = "#";
-          waBtn.classList.add("is-pending");
-        }
-
-        if (ig.url) {
-          igBtn.href = ig.url;
-          igBtn.classList.remove("is-pending");
-          document.getElementById("card-ig-text").textContent = ig.label;
-          document.getElementById("ig-row").classList.remove("hidden");
-        } else {
-          igBtn.href = "#";
-          igBtn.classList.add("is-pending");
-          document.getElementById("ig-row").classList.add("hidden");
-        }
-
-        renderCardQR(activeQrMode);
+      if (ig.url) {
+        igBtn.href = ig.url;
+        document.getElementById("card-ig-text").textContent = ig.label;
+        document.getElementById("ig-row").classList.remove("hidden");
+      } else {
+        igBtn.classList.add("is-pending");
       }
 
-      // Guard click if phone/insta not configured yet
-      document.getElementById("call-link").addEventListener("click", (e) => {
-        if (!normalizePhone(state.phone)) {
+      callBtn.addEventListener("click", (e) => {
+        if (!cleanPhone) {
           e.preventDefault();
-          document.getElementById("edit-drawer").classList.remove("hidden");
-          showToast("Add your calling number above");
+          showToast("Calling number config.js me add karein");
         }
       });
-      document.getElementById("wa-link").addEventListener("click", (e) => {
-        if (!normalizePhone(state.whatsapp || state.phone)) {
+      waBtn.addEventListener("click", (e) => {
+        if (!cleanWa) {
           e.preventDefault();
-          document.getElementById("edit-drawer").classList.remove("hidden");
-          showToast("Add your WhatsApp number above");
+          showToast("WhatsApp number config.js me add karein");
         }
       });
-      document.getElementById("ig-link").addEventListener("click", (e) => {
-        if (!normalizeInstagram(state.instagram).url) {
+      igBtn.addEventListener("click", (e) => {
+        if (!ig.url) {
           e.preventDefault();
-          document.getElementById("edit-drawer").classList.remove("hidden");
-          showToast("Add your Instagram link/handle above");
+          showToast("Instagram link config.js me add karein");
         }
       });
 
-      // Edit Drawer Controls
-      const drawer = document.getElementById("edit-drawer");
-      const inpPhone = document.getElementById("inp-phone");
-      const inpWa = document.getElementById("inp-wa");
-      const inpIg = document.getElementById("inp-ig");
-      const inpAddr = document.getElementById("inp-addr");
-      const inpTime = document.getElementById("inp-time");
-
-      inpPhone.value = state.phone;
-      inpWa.value = state.whatsapp;
-      inpIg.value = state.instagram;
-      inpAddr.value = state.address;
-      inpTime.value = state.timings;
-
-      document.getElementById("toggle-edit-btn").addEventListener("click", () => {
-        drawer.classList.toggle("hidden");
-      });
-
-      document.getElementById("apply-edit-btn").addEventListener("click", () => {
-        state.phone = inpPhone.value.trim();
-        state.whatsapp = inpWa.value.trim() || state.phone;
-        state.instagram = inpIg.value.trim();
-        state.address = inpAddr.value.trim() || "Deoria, Uttar Pradesh";
-        state.timings = inpTime.value.trim() || "10:00 AM – 8:30 PM";
-        syncCardUI();
-        drawer.classList.add("hidden");
-        showToast("Card & QR updated!");
-      });
-
-      document.querySelectorAll(".qr-mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".qr-mode-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderCardQR(btn.dataset.mode);
+      // Enquiry Category Chips
+      let selectedCategory = "Bridal Lehenga";
+      document.querySelectorAll(".cat-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          selectedCategory = chip.dataset.cat;
         });
+      });
+
+      function buildEnquiryText() {
+        const name = document.getElementById("enq-name").value.trim();
+        const phone = document.getElementById("enq-phone").value.trim();
+        const msg = document.getElementById("enq-msg").value.trim();
+        return [
+          `Namaste *Sheetal Garments*!`,
+          `*Name:* ${name || "Customer"}`,
+          `*Mobile:* ${phone || "-"}`,
+          `*Enquiry For:* ${selectedCategory}`,
+          msg ? `*Message:* ${msg}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      document.getElementById("copy-enq-btn").addEventListener("click", async () => {
+        const text = buildEnquiryText();
+        const ok = await copyText(text);
+        showToast(ok ? "Enquiry message copied!" : "Copy failed — fill fields first");
+      });
+
+      document.getElementById("enquiry-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = buildEnquiryText();
+        await copyText(text);
+        if (!cleanWa) {
+          showToast("Enquiry copied! (WhatsApp number config.js me set karein)");
+          return;
+        }
+        window.open("https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
       });
 
       // Save .vcf contact file
       document.getElementById("save-vcf-btn").addEventListener("click", () => {
-        const cleanPhone = normalizePhone(state.phone || state.whatsapp);
         const lines = [
           "BEGIN:VCARD",
           "VERSION:3.0",
           `FN:${cfg.businessName || "Sheetal Garments"} - Deoria`,
           `ORG:${cfg.businessName || "Sheetal Garments"}`,
         ];
-        if (cleanPhone) lines.push(`TEL;TYPE=CELL:${cleanPhone}`);
+        if (cleanPhone || cleanWa) lines.push(`TEL;TYPE=CELL:${cleanPhone || cleanWa}`);
         lines.push(`ADR;TYPE=WORK:;;${state.address};;;India`);
-        lines.push(`URL:${buildCardUrl()}`);
+        lines.push(`URL:${window.location.href}`);
         lines.push("END:VCARD");
         const blob = new Blob([lines.join("\n")], { type: "text/vcard" });
         const a = document.createElement("a");
@@ -852,25 +735,6 @@
         a.download = "Sheetal-Garments-Deoria.vcf";
         a.click();
       });
-
-      document.getElementById("print-card-btn").addEventListener("click", () => window.print());
-
-      document.getElementById("download-card-btn").addEventListener("click", async () => {
-        const card = document.getElementById("visiting-card");
-        if (typeof html2canvas === "undefined") return window.print();
-        const canvas = await html2canvas(card, { scale: 3, useCORS: true });
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = "sheetal-garments-visiting-card.png";
-        a.click();
-      });
-
-      document.getElementById("share-card-btn").addEventListener("click", () => {
-        const msg = `${cfg.businessName || "Sheetal Garments"} (${state.address})\n${cfg.brandTagline || "Women Ethnic Wear & Designer Bridal Lehenga"}\nDigital Card: ${buildCardUrl()}`;
-        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
-      });
-
-      syncCardUI();
     })();
   </script>
 </body>

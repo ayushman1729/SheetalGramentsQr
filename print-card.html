@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Sided Visiting Card Designer | Sheetal Garments - Deoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon-deep: #210610;
+      --maroon: #6b0f2b;
+      --crimson: #9f1239;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --ink: #181014;
+      --muted: #5f4e55;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: #f4eef0;
+      color: var(--ink);
+      padding: 22px 16px 48px;
+    }
+
+    .studio-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .studio-wrap { grid-template-columns: 1fr; }
+    }
+
+    /* Left Controls Panel */
+    .panel {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid #e6d5dc;
+      box-shadow: 0 8px 26px rgba(33, 6, 16, 0.06);
+    }
+    .panel h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--maroon);
+      margin-bottom: 5px;
+    }
+    .panel p.sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #3a2b31;
+      margin-bottom: 4px;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #dccad1;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: #fffdfb;
+    }
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--crimson);
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-maroon { background: linear-gradient(135deg, var(--crimson), var(--maroon)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #e5c158, #c59b27); color: #210610; }
+    .btn-dark { background: #210610; color: #fff; }
+    .btn-light { background: #f8f1f3; color: var(--ink); border: 1px solid #dfcbd3; }
+
+    /* Right Preview Column */
+    .cards-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .card-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .side-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+
+    /* Standard 3.5:2 Landscape Visiting Card (490 x 280) */
+    .biz-card {
+      width: 490px;
+      max-width: 100%;
+      height: 280px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(33, 6, 16, 0.24);
+    }
+
+    @media (max-width: 540px) {
+      .biz-card { height: 225px; }
+    }
+
+    /* ================= FRONT SIDE (Dark Luxury + Real Photo + Name) ================= */
+    .card-front {
+      background: #17040b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+    }
+    .front-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.48;
+      filter: contrast(1.06) saturate(1.08);
+    }
+    .front-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(23, 4, 11, 0.42) 0%, rgba(23, 4, 11, 0.88) 85%);
+    }
+
+    /* Geometric Corner Accents (inspired by reference card) */
+    .corner-tl,
+    .corner-br {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .corner-tl {
+      top: -54px;
+      left: -54px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55);
+    }
+    .corner-br {
+      bottom: -54px;
+      right: -54px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55);
+    }
+
+    .front-inner {
+      position: relative;
+      z-index: 3;
+      padding: 18px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .front-pill {
+      display: inline-block;
+      border: 1px solid rgba(243, 229, 171, 0.65);
+      background: rgba(23, 4, 11, 0.72);
+      color: var(--gold-light);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .front-inner h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fff;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+      line-height: 1.1;
+    }
+    .front-divider {
+      width: 84px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .front-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .front-loc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.84);
+      letter-spacing: 0.4px;
+    }
+
+    /* ================= BACK SIDE (Ivory Clean + Details + QR Code) ================= */
+    .card-back {
+      background: #fffdfb;
+      color: var(--ink);
+      border: 1.5px solid #dfc9d0;
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      padding: 20px 22px;
+      gap: 16px;
+      align-items: center;
+    }
+    .back-corner-bl,
+    .back-corner-tr {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .back-corner-bl {
+      bottom: -44px;
+      left: -44px;
+      background: linear-gradient(135deg, var(--maroon), var(--crimson));
+      transform: rotate(45deg);
+    }
+    .back-corner-tr {
+      top: -44px;
+      right: -44px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      transform: rotate(45deg);
+    }
+
+    .back-left {
+      position: relative;
+      z-index: 2;
+      border-right: 2px solid #ecd9df;
+      padding-right: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .back-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(107, 15, 43, 0.16);
+    }
+    .back-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .back-left h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+    .back-left p {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .back-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .back-title {
+      margin-bottom: 2px;
+    }
+    .back-title strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+    .back-title span {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #b45309;
+    }
+
+    .b-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      color: #2d1f25;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .b-ico {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--maroon);
+      color: #fff;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .b-row span.txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .back-qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .back-qr-box {
+      padding: 5px;
+      background: #fff;
+      border: 2px solid var(--maroon);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(107, 15, 43, 0.12);
+    }
+    #back-qrcode {
+      width: 88px;
+      height: 88px;
+    }
+    .qr-caption {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--maroon);
+      text-align: center;
+    }
+
+    @media (max-width: 540px) {
+      .card-back {
+        grid-template-columns: 112px 1fr;
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .back-thumb { width: 52px; height: 52px; }
+      .back-left h3 { font-size: 13px; }
+      .back-qr-box { padding: 4px; }
+      #back-qrcode { width: 70px; height: 70px; }
+      #back-qrcode img, #back-qrcode canvas { width: 70px !important; height: 70px !important; }
+      .b-row { font-size: 9.5px; gap: 5px; }
+      .b-ico { width: 17px; height: 17px; font-size: 9px; }
+      .front-inner h2 { font-size: 26px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .panel, .side-label { display: none !important; }
+      .studio-wrap { display: block; }
+      .cards-stage { gap: 18mm; }
+      .biz-card { box-shadow: none; border: 1px solid #cbd5e1; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-wrap">
+    <!-- Left Controls -->
+    <aside class="panel">
+      <h1>2-Sided Visiting Card Studio</h1>
+      <p class="sub">Samne aapki real showroom photo &amp; naam, aur peeche contact details + QR code. Scan karte hi customer Connect &amp; Enquiry page khulega!</p>
+
+      <div class="field">
+        <label for="front-img-select">Front Card Background Photo</label>
+        <select id="front-img-select">
+          <option value="assets/boutique.jpg">SHEETAL Showroom Front</option>
+          <option value="assets/bridal.jpg">Bridal Lehenga Display</option>
+          <option value="assets/ethnic.jpg">Ethnic Wear Showroom</option>
+          <option value="assets/interior.jpg">Showroom Counter Interior</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="inp-phone">Calling Number</label>
+        <input id="inp-phone" type="tel" placeholder="+91 98XXXXXXXX" />
+      </div>
+
+      <div class="field">
+        <label for="inp-wa">WhatsApp Number</label>
+        <input id="inp-wa" type="tel" placeholder="+91 98XXXXXXXX" />
+      </div>
+
+      <div class="field">
+        <label for="inp-ig">Instagram Handle / Link</label>
+        <input id="inp-ig" type="text" placeholder="@sheetalgarments_deoria" />
+      </div>
+
+      <div class="field">
+        <label for="inp-addr">Shop Address</label>
+        <input id="inp-addr" type="text" placeholder="Deoria, Uttar Pradesh" />
+      </div>
+
+      <div class="field">
+        <label for="inp-card-url">QR Scan Target URL (Customer Connect &amp; Enquiry Page)</label>
+        <input id="inp-card-url" type="url" />
+        <p class="hint">Customer jab back-side QR scan karega, to ye Connect + Enquiry page khulega.</p>
+      </div>
+
+      <div class="btn-stack">
+        <button id="update-cards-btn" class="btn btn-maroon" type="button">🔄 Update Card &amp; QR</button>
+        <button id="dl-front-btn" class="btn btn-gold" type="button">⬇️ Download Front Card (PNG)</button>
+        <button id="dl-back-btn" class="btn btn-dark" type="button">⬇️ Download Back Card (PNG)</button>
+        <button id="print-both-btn" class="btn btn-light" type="button">🖨️ Print Both Sides / PDF</button>
+        <a id="preview-connect-link" href="card.html" target="_blank" class="btn btn-light">👀 Preview Customer Enquiry Page</a>
+      </div>
+    </aside>
+
+    <!-- Right Preview: Front + Back Visiting Card -->
+    <main class="cards-stage">
+      <!-- FRONT SIDE -->
+      <div class="card-block">
+        <span class="side-label">Front Side (Samne ka Hisaa)</span>
+        <div class="biz-card card-front" id="card-front">
+          <img id="front-bg-img" class="front-bg-img" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
+          <div class="front-vignette"></div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+
+          <div class="front-inner">
+            <span class="front-pill">Women Ethnic &amp; Bridal Boutique</span>
+            <h2 id="front-biz-name">Sheetal Garments</h2>
+            <div class="front-divider"></div>
+            <p class="front-sub">Bridal Lehenga • Sarees • Ethnic Wear</p>
+            <p class="front-loc" id="front-loc">Deoria, Uttar Pradesh</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK SIDE -->
+      <div class="card-block">
+        <span class="side-label">Back Side (Peeche Details + QR Code)</span>
+        <div class="biz-card card-back" id="card-back">
+          <div class="back-corner-bl"></div>
+          <div class="back-corner-tr"></div>
+
+          <div class="back-left">
+            <div class="back-thumb">
+              <img src="assets/bridal.jpg" alt="Bridal Lehenga Collection" />
+            </div>
+            <h3 id="back-biz-name">Sheetal Garments</h3>
+            <p>Women Clothing &amp; Bridal Wear</p>
+          </div>
+
+          <div class="back-right">
+            <div class="back-details">
+              <div class="back-title">
+                <strong>Connect &amp; Enquire</strong>
+                <span>Deoria • Uttar Pradesh</span>
+              </div>
+              <div class="b-row">
+                <span class="b-ico">📞</span>
+                <span class="txt" id="back-phone">+91 Add Calling No.</span>
+              </div>
+              <div class="b-row">
+                <span class="b-ico">💬</span>
+                <span class="txt" id="back-wa">WhatsApp Enquiry</span>
+              </div>
+              <div class="b-row">
+                <span class="b-ico">📸</span>
+                <span class="txt" id="back-ig">@sheetalgarments</span>
+              </div>
+              <div class="b-row">
+                <span class="b-ico">📍</span>
+                <span class="txt" id="back-addr">Deoria, Uttar Pradesh</span>
+              </div>
+            </div>
+
+            <div class="back-qr-wrap">
+              <div class="back-qr-box">
+                <div id="back-qrcode"></div>
+              </div>
+              <span class="qr-caption">Scan to Connect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.APP_CONFIG || {};
+      const defaultCardUrl = window.location.href.replace(/print-card\.html.*$/, "card.html");
+
+      const frontImgSelect = document.getElementById("front-img-select");
+      const inpPhone = document.getElementById("inp-phone");
+      const inpWa = document.getElementById("inp-wa");
+      const inpIg = document.getElementById("inp-ig");
+      const inpAddr = document.getElementById("inp-addr");
+      const inpCardUrl = document.getElementById("inp-card-url");
+
+      inpPhone.value = cfg.phone || "";
+      inpWa.value = cfg.whatsapp || cfg.phone || "";
+      inpIg.value = cfg.instagramUrl || "";
+      inpAddr.value = cfg.address || "Deoria, Uttar Pradesh";
+      inpCardUrl.value = defaultCardUrl;
+
+      function formatIgLabel(raw) {
+        const val = (raw || "").trim();
+        if (!val) return "Instagram Profile";
+        if (/^https?:\/\//i.test(val)) {
+          const h = val.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/.*$/, "");
+          return h ? "@" + h : val;
+        }
+        return val.startsWith("@") ? val : "@" + val;
+      }
+
+      function buildTargetUrl() {
+        const base = inpCardUrl.value.trim() || defaultCardUrl;
+        const q = new URLSearchParams();
+        const phone = inpPhone.value.trim();
+        const wa = inpWa.value.trim();
+        const ig = inpIg.value.trim();
+        const addr = inpAddr.value.trim();
+        if (phone && phone !== cfg.phone) q.set("phone", phone);
+        if (wa && wa !== phone && wa !== cfg.whatsapp) q.set("wa", wa);
+        if (ig && ig !== cfg.instagramUrl) q.set("ig", ig);
+        if (addr && addr !== cfg.address) q.set("addr", addr);
+        const qs = q.toString();
+        if (!qs) return base;
+        return base + (base.includes("?") ? "&" : "?") + qs;
+      }
+
+      function renderCards() {
+        document.getElementById("front-bg-img").src = frontImgSelect.value;
+        if (cfg.businessName) {
+          document.getElementById("front-biz-name").textContent = cfg.businessName;
+          document.getElementById("back-biz-name").textContent = cfg.businessName;
+        }
+
+        const addr = inpAddr.value.trim() || "Deoria, Uttar Pradesh";
+        document.getElementById("front-loc").textContent = addr;
+        document.getElementById("back-addr").textContent = addr;
+
+        const phone = inpPhone.value.trim();
+        const wa = inpWa.value.trim() || phone;
+        document.getElementById("back-phone").textContent = phone || "Add Calling Number";
+        document.getElementById("back-wa").textContent = wa ? "WhatsApp: " + wa : "WhatsApp Enquiry";
+        document.getElementById("back-ig").textContent = formatIgLabel(inpIg.value);
+
+        const targetUrl = buildTargetUrl();
+        document.getElementById("preview-connect-link").href = targetUrl;
+
+        const qrBox = document.getElementById("back-qrcode");
+        qrBox.innerHTML = "";
+        if (typeof QRCode !== "undefined") {
+          new QRCode(qrBox, {
+            text: targetUrl,
+            width: 88,
+            height: 88,
+            colorDark: "#210610",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M,
+          });
+        }
+      }
+
+      async function downloadElement(el, filename) {
+        if (typeof html2canvas === "undefined") {
+          window.print();
+          return;
+        }
+        const canvas = await html2canvas(el, { scale: 3, useCORS: true });
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = filename;
+        a.click();
+      }
+
+      frontImgSelect.addEventListener("change", renderCards);
+      document.getElementById("update-cards-btn").addEventListener("click", renderCards);
+      document.getElementById("dl-front-btn").addEventListener("click", () =>
+        downloadElement(document.getElementById("card-front"), "sheetal-garments-card-front.png")
+      );
+      document.getElementById("dl-back-btn").addEventListener("click", () =>
+        downloadElement(document.getElementById("card-back"), "sheetal-garments-card-back.png")
+      );
+      document.getElementById("print-both-btn").addEventListener("click", () => window.print());
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
