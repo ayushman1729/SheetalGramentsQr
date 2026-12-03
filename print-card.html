@@ -146,6 +146,29 @@
       box-shadow: 0 4px 12px rgba(109, 41, 71, 0.14);
     }
 
+    .shape-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+    .shape-btn {
+      border: 1.5px solid #e6d7dc;
+      background: #fffdfb;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+    .shape-btn.active {
+      border-color: var(--plum-mid);
+      background: #fdf2f5;
+      color: var(--plum-mid);
+    }
+
     .motif-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -267,15 +290,55 @@
       color: var(--muted);
     }
 
-    /* Visiting Card Canvas (540 x 308 = 3.5 : 2 Ratio) */
+    /* Visiting Card Canvas (525 x 300 = Exact 3.5 : 2 Standard Visiting Card Ratio) */
     .biz-card {
-      width: 540px;
+      width: 525px;
       max-width: 100%;
-      height: 308px;
+      height: 300px;
       border-radius: 18px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 24px 52px rgba(59, 21, 40, 0.22);
+    }
+
+    /* Cloth-Related Card Shapes */
+    .shape-hangtag .biz-card {
+      border-radius: 14px;
+      clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 42px, 100% calc(100% - 42px), calc(100% - 36px) 100%, 0 100%);
+    }
+    .shape-hangtag .card-back {
+      clip-path: polygon(36px 0, 100% 0, 100% 100%, 36px 100%, 0 calc(100% - 42px), 0 42px);
+    }
+    .shape-hangtag .card-front::after,
+    .shape-hangtag .card-back::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2.5px solid var(--c-accent);
+      background: #f1ebee;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .shape-hangtag .card-front::after { right: 14px; }
+    .shape-hangtag .card-back::after  { left: 10px; }
+    .shape-hangtag .card-front { padding-right: 42px !important; }
+    .shape-hangtag .card-back  { padding-left: 34px !important; }
+
+    .shape-curve .biz-card {
+      border-radius: 68px 16px 68px 16px;
+    }
+
+    /* Export helper: forces exact desktop 525x300 (x2 = 1050x600px = 3.5"x2" 300DPI) even on mobile */
+    .is-exporting {
+      width: 525px !important;
+      height: 300px !important;
+      max-width: none !important;
+      box-shadow: none !important;
     }
 
     /* Shared Back Contact Rows */
@@ -650,56 +713,63 @@
       position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 11px; padding: 22px 26px;
     }
 
-    /* Mobile Responsive */
+    /* Mobile Responsive (skipped during offscreen export) */
     @media (max-width: 580px) {
-      .biz-card { height: 224px; }
-      .design-boutique .card-front { grid-template-columns: 132px 1fr; padding: 12px 14px 12px 10px; gap: 6px; }
-      .design-boutique .fashion-art-col svg { width: 122px; height: 170px; }
-      .design-ribbon .card-front { grid-template-columns: 1fr 124px; padding: 14px 12px 14px 18px; }
-      .design-ribbon .ribbon-right-wave { width: 145px; }
-      .design-ribbon .fashion-art-col svg { width: 105px; height: 148px; }
-      .design-tag .card-front { grid-template-columns: 122px 1fr; padding: 14px 16px; gap: 10px; }
-      .design-tag .fashion-art-col { height: 166px; border-radius: 10px; }
-      .design-tag .fashion-art-col svg { width: 104px; height: 140px; }
-      .design-editorial .card-front { padding: 16px 20px; }
-      .design-editorial .front-name-main { font-size: 32px; }
-      .design-editorial .front-name-garments { font-size: 15px; letter-spacing: 4px; }
+      .cards-stage:not(.is-exporting-stage) .biz-card { height: 224px; }
+      .cards-stage:not(.is-exporting-stage).design-boutique .card-front { grid-template-columns: 132px 1fr; padding: 12px 14px 12px 10px; gap: 6px; }
+      .cards-stage:not(.is-exporting-stage).design-boutique .fashion-art-col svg { width: 122px; height: 170px; }
+      .cards-stage:not(.is-exporting-stage).design-ribbon .card-front { grid-template-columns: 1fr 124px; padding: 14px 12px 14px 18px; }
+      .cards-stage:not(.is-exporting-stage).design-ribbon .ribbon-right-wave { width: 145px; }
+      .cards-stage:not(.is-exporting-stage).design-ribbon .fashion-art-col svg { width: 105px; height: 148px; }
+      .cards-stage:not(.is-exporting-stage).design-tag .card-front { grid-template-columns: 122px 1fr; padding: 14px 16px; gap: 10px; }
+      .cards-stage:not(.is-exporting-stage).design-tag .fashion-art-col { height: 166px; border-radius: 10px; }
+      .cards-stage:not(.is-exporting-stage).design-tag .fashion-art-col svg { width: 104px; height: 140px; }
+      .cards-stage:not(.is-exporting-stage).design-editorial .card-front { padding: 16px 20px; }
+      .cards-stage:not(.is-exporting-stage).design-editorial .front-name-main { font-size: 32px; }
+      .cards-stage:not(.is-exporting-stage).design-editorial .front-name-garments { font-size: 15px; letter-spacing: 4px; }
 
-      .front-kicker { font-size: 7px !important; letter-spacing: 1.4px !important; margin-bottom: 3px !important; }
-      .front-name-main { font-size: 25px !important; }
-      .front-name-garments { font-size: 15px !important; letter-spacing: 2px !important; }
-      .front-rule { margin: 6px 0 5px !important; width: 48px !important; }
-      .front-sub { font-size: 8px !important; }
+      .cards-stage:not(.is-exporting-stage) .front-kicker { font-size: 7px !important; letter-spacing: 1.4px !important; margin-bottom: 3px !important; }
+      .cards-stage:not(.is-exporting-stage) .front-name-main { font-size: 25px !important; }
+      .cards-stage:not(.is-exporting-stage) .front-name-garments { font-size: 15px !important; letter-spacing: 2px !important; }
+      .cards-stage:not(.is-exporting-stage) .front-rule { margin: 6px 0 5px !important; width: 48px !important; }
+      .cards-stage:not(.is-exporting-stage) .front-sub { font-size: 8px !important; }
 
-      .design-boutique .card-back { grid-template-columns: 126px 12px 1fr !important; padding: 12px 14px 12px 12px !important; gap: 6px !important; }
-      .design-ribbon .card-back,
-      .design-editorial .card-back { grid-template-columns: 132px 1fr !important; }
-      .design-tag .card-back { grid-template-columns: 132px 1fr !important; padding: 14px !important; gap: 12px !important; }
-      .design-tag .back-qr-col { padding-right: 12px !important; }
-      .design-ribbon .back-right-col,
-      .design-editorial .back-right-col { padding: 12px 14px !important; gap: 6px !important; }
+      .cards-stage:not(.is-exporting-stage).design-boutique .card-back { grid-template-columns: 126px 12px 1fr !important; padding: 12px 14px 12px 12px !important; gap: 6px !important; }
+      .cards-stage:not(.is-exporting-stage).design-ribbon .card-back,
+      .cards-stage:not(.is-exporting-stage).design-editorial .card-back { grid-template-columns: 132px 1fr !important; }
+      .cards-stage:not(.is-exporting-stage).design-tag .card-back { grid-template-columns: 132px 1fr !important; padding: 14px !important; gap: 12px !important; }
+      .cards-stage:not(.is-exporting-stage).design-tag .back-qr-col { padding-right: 12px !important; }
+      .cards-stage:not(.is-exporting-stage).design-ribbon .back-right-col,
+      .cards-stage:not(.is-exporting-stage).design-editorial .back-right-col { padding: 12px 14px !important; gap: 6px !important; }
 
-      .back-qr-box { padding: 5px; border-radius: 10px; }
-      #back-qrcode { width: 102px; height: 102px; }
-      #back-qrcode img, #back-qrcode canvas { width: 102px !important; height: 102px !important; }
-      .qr-caption { font-size: 7.5px; }
-      .qr-subcaption { display: none; }
-      .needle-divider svg { height: 155px !important; }
-      .back-brand-head { padding-bottom: 5px; }
-      .mid-head strong { font-size: 15px; }
-      .mid-head span { font-size: 7px; }
-      .b-row { font-size: 9.5px; gap: 6px; }
-      .b-row.wrap-row span.txt { font-size: 8px; }
-      .b-ico { width: 18px; height: 18px; border-radius: 5px; }
-      .b-ico svg { width: 10px; height: 10px; }
+      .cards-stage:not(.is-exporting-stage) .back-qr-box { padding: 5px; border-radius: 10px; }
+      .cards-stage:not(.is-exporting-stage) #back-qrcode { width: 102px; height: 102px; }
+      .cards-stage:not(.is-exporting-stage) #back-qrcode img,
+      .cards-stage:not(.is-exporting-stage) #back-qrcode canvas { width: 102px !important; height: 102px !important; }
+      .cards-stage:not(.is-exporting-stage) .qr-caption { font-size: 7.5px; }
+      .cards-stage:not(.is-exporting-stage) .qr-subcaption { display: none; }
+      .cards-stage:not(.is-exporting-stage) .needle-divider svg { height: 155px !important; }
+      .cards-stage:not(.is-exporting-stage) .back-brand-head { padding-bottom: 5px; }
+      .cards-stage:not(.is-exporting-stage) .mid-head strong { font-size: 15px; }
+      .cards-stage:not(.is-exporting-stage) .mid-head span { font-size: 7px; }
+      .cards-stage:not(.is-exporting-stage) .b-row { font-size: 9.5px; gap: 6px; }
+      .cards-stage:not(.is-exporting-stage) .b-row.wrap-row span.txt { font-size: 8px; }
+      .cards-stage:not(.is-exporting-stage) .b-ico { width: 18px; height: 18px; border-radius: 5px; }
+      .cards-stage:not(.is-exporting-stage) .b-ico svg { width: 10px; height: 10px; }
     }
 
     @media print {
       body { background: #fff; padding: 0; }
       .panel, .side-label { display: none !important; }
       .studio-wrap { display: block; }
-      .cards-stage { gap: 18mm; }
-      .biz-card { box-shadow: none; border: 1px solid #e5d5da; page-break-inside: avoid; }
+      .cards-stage { gap: 10mm; }
+      .biz-card {
+        width: 3.5in !important;
+        height: 2in !important;
+        box-shadow: none;
+        border: 1px solid #e5d5da;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -730,7 +800,14 @@
         </button>
       </div>
 
-      <div class="sec-title">2. Cloth Illustration</div>
+      <div class="sec-title">2. Card Shape</div>
+      <div class="shape-row" id="shape-picker">
+        <button type="button" class="shape-btn active" data-shape="shape-rect">Standard Card</button>
+        <button type="button" class="shape-btn" data-shape="shape-hangtag">Cloth Hang-Tag</button>
+        <button type="button" class="shape-btn" data-shape="shape-curve">Silk Curve</button>
+      </div>
+
+      <div class="sec-title">3. Cloth Illustration</div>
       <div class="motif-row" id="motif-picker">
         <button type="button" class="motif-btn active" data-motif="dressform">Dress</button>
         <button type="button" class="motif-btn" data-motif="hanger">Hanger</button>
@@ -776,10 +853,13 @@
 
       <div class="btn-stack">
         <button id="update-cards-btn" class="btn btn-plum" type="button">🔄 Update Card &amp; QR</button>
-        <button id="dl-front-btn" class="btn btn-gold" type="button">⬇️ Download Front Card (PNG)</button>
-        <button id="dl-back-btn" class="btn btn-dark" type="button">⬇️ Download Back Card (PNG)</button>
-        <button id="print-both-btn" class="btn btn-light" type="button">🖨️ Print Both Sides / PDF</button>
+        <button id="dl-front-btn" class="btn btn-gold" type="button">⬇️ Download Front PNG (3.5"×2")</button>
+        <button id="dl-back-btn" class="btn btn-dark" type="button">⬇️ Download Back PNG (3.5"×2")</button>
+        <button id="print-both-btn" class="btn btn-light" type="button">🖨️ Print Both Sides / PDF (3.5"×2")</button>
         <a id="preview-connect-link" href="card.html" target="_blank" class="btn btn-light">👀 Preview Customer Scan Page</a>
+        <p style="font-size:11px;color:#6e4e5c;text-align:center;margin-top:2px;">
+          Standard Print Size: <strong>1050 × 600 px</strong> (3.5" × 2" @ 300 DPI)
+        </p>
       </div>
     </aside>
 
@@ -894,6 +974,7 @@
       const inpCardUrl = document.getElementById("inp-card-url");
 
       let activeDesign = "design-boutique";
+      let activeShape = "shape-rect";
       let activePal = "pal-mauve";
 
       const MOTIFS = {
@@ -955,7 +1036,7 @@
       };
 
       function syncStageClass() {
-        stage.className = `cards-stage ${activeDesign} ${activePal}`;
+        stage.className = `cards-stage ${activeDesign} ${activeShape} ${activePal}`;
       }
 
       artCol.innerHTML = MOTIFS.dressform;
@@ -1012,6 +1093,15 @@
         });
       });
 
+      document.querySelectorAll(".shape-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".shape-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeShape = btn.dataset.shape;
+          syncStageClass();
+        });
+      });
+
       document.querySelectorAll(".motif-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".motif-btn").forEach((b) => b.classList.remove("active"));
@@ -1029,16 +1119,87 @@
         });
       });
 
+      // Exports at exact 1050 x 600 px (Standard 3.5" x 2" Visiting Card @ 300 DPI) on all devices
       async function downloadElement(el, filename) {
         if (typeof html2canvas === "undefined") {
           window.print();
           return;
         }
-        const canvas = await html2canvas(el, { scale: 3, useCORS: true });
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = filename;
-        a.click();
+
+        const isBack = el.id === "card-back";
+        const host = document.createElement("div");
+        host.className = `cards-stage is-exporting-stage ${activeDesign} ${activeShape} ${activePal}`;
+        host.style.cssText = "position:fixed;left:-9999px;top:0;width:525px;height:300px;pointer-events:none;background:transparent;";
+
+        const clone = el.cloneNode(true);
+        clone.classList.add("is-exporting");
+
+        // Snapshot live QR canvas/img so cloned back card never has a blank QR
+        if (isBack) {
+          const origQr = el.querySelector("#back-qrcode");
+          const cloneQr = clone.querySelector("#back-qrcode");
+          const origCanvas = origQr && origQr.querySelector("canvas");
+          const origImg = origQr && origQr.querySelector("img");
+          const qrSrc = origCanvas ? origCanvas.toDataURL("image/png") : origImg ? origImg.src : null;
+          if (cloneQr && qrSrc) {
+            cloneQr.innerHTML = `<img src="${qrSrc}" style="width:158px;height:158px;display:block;" alt="QR" />`;
+          }
+        }
+
+        host.appendChild(clone);
+        document.body.appendChild(host);
+
+        try {
+          const rawCanvas = await html2canvas(clone, {
+            scale: 2,
+            width: 525,
+            height: 300,
+            backgroundColor: null,
+            useCORS: true,
+          });
+
+          let finalCanvas = rawCanvas;
+          if (activeShape === "shape-hangtag") {
+            finalCanvas = document.createElement("canvas");
+            finalCanvas.width = 1050;
+            finalCanvas.height = 600;
+            const ctx = finalCanvas.getContext("2d");
+            ctx.drawImage(rawCanvas, 0, 0, 1050, 600);
+            ctx.globalCompositeOperation = "destination-in";
+            ctx.beginPath();
+            if (!isBack) {
+              ctx.moveTo(0, 0);
+              ctx.lineTo(1050 - 72, 0);
+              ctx.lineTo(1050, 84);
+              ctx.lineTo(1050, 600 - 84);
+              ctx.lineTo(1050 - 72, 600);
+              ctx.lineTo(0, 600);
+            } else {
+              ctx.moveTo(72, 0);
+              ctx.lineTo(1050, 0);
+              ctx.lineTo(1050, 600);
+              ctx.lineTo(72, 600);
+              ctx.lineTo(0, 600 - 84);
+              ctx.lineTo(0, 84);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Punch transparent tag eyelet hole
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            const holeX = isBack ? 35 : 1050 - 43;
+            ctx.arc(holeX, 300, 14, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const a = document.createElement("a");
+          a.href = finalCanvas.toDataURL("image/png");
+          a.download = filename;
+          a.click();
+        } finally {
+          document.body.removeChild(host);
+        }
       }
 
       document.getElementById("update-cards-btn").addEventListener("click", renderCards);
