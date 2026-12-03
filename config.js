@@ -4,7 +4,7 @@
 
 window.APP_CONFIG = {
   businessName: "Sheetal Garments",
-  brandTagline: "Women Clothing • Ethnic Wear • Designer Suits & Party Wear",
+  brandTagline: "Ethnic & Casual Women’s Wear",
   address: "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001",
   phone: "+91 94516 34370",
   whatsapp: "+91 94516 34370",

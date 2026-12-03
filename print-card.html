@@ -247,21 +247,21 @@
       margin-top: 5px;
     }
 
-    /* ================= BACK SIDE (Pure Crisp White Studio Layout + Big Clean QR) ================= */
+    /* ================= BACK SIDE (Big QR Left + Clean Details Right) ================= */
     .card-back {
       background: #ffffff;
       color: var(--ink);
       border: 1px solid #dfe2e8;
       display: grid;
-      grid-template-columns: 126px 1fr 154px;
-      padding: 22px 24px;
-      gap: 18px;
+      grid-template-columns: 205px 1fr;
+      padding: 20px 26px;
+      gap: 20px;
       align-items: center;
     }
     .b-curve-bl {
       position: absolute;
-      bottom: -44px;
-      left: -34px;
+      bottom: -46px;
+      left: -36px;
       width: 96px;
       height: 96px;
       border-radius: 26px;
@@ -281,109 +281,7 @@
       pointer-events: none;
     }
 
-    /* Left Brand Column */
-    .back-left {
-      position: relative;
-      z-index: 2;
-      border-right: 1.5px solid #e6e8ee;
-      padding-right: 14px;
-      height: 196px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-    }
-    .sg-crest {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: #111116;
-      border: 2px solid var(--gold);
-      color: var(--gold-soft);
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 22px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 14px rgba(17, 17, 21, 0.16);
-    }
-    .back-left h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--obsidian);
-      line-height: 1.15;
-    }
-    .back-left span {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #a17415;
-    }
-
-    /* Middle Contact Column */
-    .back-mid {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      min-width: 0;
-    }
-    .mid-head { margin-bottom: 2px; }
-    .mid-head strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--obsidian);
-    }
-    .mid-head span {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: #a17415;
-      margin-top: 1px;
-    }
-
-    .b-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #202028;
-      line-height: 1.25;
-    }
-    .b-ico {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .b-ico svg { width: 12px; height: 12px; fill: currentColor; }
-    .b-ico.ico-call { background: #111116; }
-    .b-ico.ico-wa   { background: linear-gradient(135deg, #25d366, #128c7e); }
-    .b-ico.ico-loc  { background: #dc2626; }
-    .b-ico.ico-time { background: #b45309; }
-
-    .b-row.wrap-row { align-items: flex-start; }
-    .b-row.wrap-row span.txt {
-      font-size: 9.5px;
-      line-height: 1.3;
-      color: #41414d;
-    }
-
-    /* Right QR Column */
+    /* Left Big QR Column */
     .back-qr-col {
       position: relative;
       z-index: 2;
@@ -391,36 +289,122 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
+      border-right: 1.5px solid #e6e8ee;
+      padding-right: 20px;
+      height: 100%;
     }
     .back-qr-box {
-      padding: 7px;
+      padding: 9px;
       background: #fff;
-      border: 2px solid #111116;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(17, 17, 21, 0.1);
+      border: 2.5px solid #111116;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(17, 17, 21, 0.12);
     }
     #back-qrcode {
-      width: 126px;
-      height: 126px;
+      width: 164px;
+      height: 164px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .qr-caption {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: var(--obsidian);
       text-align: center;
     }
     .qr-subcaption {
-      font-size: 8px;
+      font-size: 8.5px;
       font-weight: 600;
       color: var(--muted);
       text-align: center;
       margin-top: -4px;
+    }
+
+    /* Right Brand & Contact Column */
+    .back-right-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .back-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #e6e8ee;
+    }
+    .sg-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #111116;
+      border: 2px solid var(--gold);
+      color: var(--gold-soft);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(17, 17, 21, 0.15);
+    }
+    .mid-head strong {
+      display: block;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.1;
+    }
+    .mid-head span {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #a17415;
+      margin-top: 3px;
+    }
+
+    .b-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #181820;
+      line-height: 1.3;
+    }
+    .b-ico {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .b-ico svg { width: 13px; height: 13px; fill: currentColor; }
+    .b-ico.ico-call { background: #111116; }
+    .b-ico.ico-loc  { background: #dc2626; }
+    .b-ico.ico-time { background: #b45309; }
+
+    .b-row.wrap-row { align-items: flex-start; }
+    .b-row.wrap-row span.txt {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #3d3d49;
     }
 
     @media (max-width: 580px) {
@@ -429,32 +413,31 @@
       .brand-emblem { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
       .brand-emblem span { font-size: 18px; }
       .front-name-main { font-size: 28px; }
-      .front-name-sub { font-size: 9.5px; letter-spacing: 4px; margin-top: 4px; }
+      .front-name-sub { font-size: 9.5px; letter-spacing: 3px; margin-top: 4px; }
       .front-rule { margin: 7px 0 6px; width: 56px; }
       .front-tags { font-size: 8.5px; }
       .front-city { font-size: 8px; }
 
       .card-back {
-        grid-template-columns: 82px 1fr 106px;
-        padding: 12px 12px;
-        gap: 10px;
+        grid-template-columns: 140px 1fr;
+        padding: 12px 14px;
+        gap: 12px;
       }
-      .back-left { height: 150px; padding-right: 8px; gap: 5px; }
-      .sg-crest { width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
-      .back-left h3 { font-size: 11.5px; }
-      .back-left span { font-size: 7px; }
-      .back-mid { gap: 5px; }
-      .mid-head strong { font-size: 12px; }
-      .mid-head span { font-size: 7.5px; }
-      .b-row { font-size: 9px; gap: 5px; }
-      .b-row.wrap-row span.txt { font-size: 7.8px; }
-      .b-ico { width: 17px; height: 17px; border-radius: 5px; }
-      .b-ico svg { width: 9px; height: 9px; }
-      .back-qr-box { padding: 4px; border-radius: 9px; }
-      #back-qrcode { width: 84px; height: 84px; }
-      #back-qrcode img, #back-qrcode canvas { width: 84px !important; height: 84px !important; }
-      .qr-caption { font-size: 7.5px; }
+      .back-qr-col { padding-right: 12px; gap: 4px; }
+      .back-qr-box { padding: 5px; border-radius: 10px; }
+      #back-qrcode { width: 108px; height: 108px; }
+      #back-qrcode img, #back-qrcode canvas { width: 108px !important; height: 108px !important; }
+      .qr-caption { font-size: 8px; }
       .qr-subcaption { display: none; }
+      .back-right-col { gap: 6px; }
+      .back-brand-head { gap: 7px; padding-bottom: 6px; }
+      .sg-crest { width: 34px; height: 34px; font-size: 14px; border-radius: 9px; }
+      .mid-head strong { font-size: 14px; }
+      .mid-head span { font-size: 7px; }
+      .b-row { font-size: 9.5px; gap: 6px; }
+      .b-row.wrap-row span.txt { font-size: 8px; }
+      .b-ico { width: 18px; height: 18px; border-radius: 5px; }
+      .b-ico svg { width: 10px; height: 10px; }
     }
 
     @media print {
@@ -479,7 +462,7 @@
       </div>
 
       <div class="field">
-        <label for="inp-wa">WhatsApp Number</label>
+        <label for="inp-wa">WhatsApp No. (QR Scan page ke liye)</label>
         <input id="inp-wa" type="tel" placeholder="+91 94516 34370" />
       </div>
 
@@ -516,9 +499,9 @@
           <div class="front-center">
             <div class="brand-emblem"><span>SG</span></div>
             <h2 class="front-name-main">Sheetal Garments</h2>
-            <div class="front-name-sub">Women Clothing</div>
+            <div class="front-name-sub">Ethnic &amp; Casual Women’s Wear</div>
             <div class="front-rule"></div>
-            <p class="front-tags">Ethnic Wear • Designer Suits • Party Wear</p>
+            <p class="front-tags">Suits • Sarees • Kurtis • Party Wear</p>
             <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
           </div>
         </div>
@@ -526,21 +509,26 @@
 
       <!-- BACK SIDE -->
       <div class="card-block">
-        <span class="side-label">Back Side (Peeche Details + Big QR Code)</span>
+        <span class="side-label">Back Side (Big QR Left + Details Right)</span>
         <div class="biz-card card-back" id="card-back">
           <div class="b-curve-bl"></div>
           <div class="b-curve-tr"></div>
 
-          <div class="back-left">
-            <div class="sg-crest">SG</div>
-            <h3>Sheetal Garments</h3>
-            <span>Deoria • UP</span>
+          <div class="back-qr-col">
+            <div class="back-qr-box">
+              <div id="back-qrcode"></div>
+            </div>
+            <span class="qr-caption">Scan to Connect</span>
+            <span class="qr-subcaption">WhatsApp • Insta • Enquiry • Maps</span>
           </div>
 
-          <div class="back-mid">
-            <div class="mid-head">
-              <strong>Connect &amp; Enquire</strong>
-              <span>Women Clothing &amp; Ethnic Wear</span>
+          <div class="back-right-col">
+            <div class="back-brand-head">
+              <div class="sg-crest">SG</div>
+              <div class="mid-head">
+                <strong>Sheetal Garments</strong>
+                <span>Ethnic &amp; Casual Women’s Wear</span>
+              </div>
             </div>
 
             <div class="b-row">
@@ -548,13 +536,6 @@
                 <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
               </span>
               <span class="txt" id="back-phone">+91 94516 34370</span>
-            </div>
-
-            <div class="b-row">
-              <span class="b-ico ico-wa" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1.01-.33-1.74-.64-3.05-1.32-5.04-4.38-5.19-4.58-.15-.2-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.55.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.18.01.43-.07.68.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/></svg>
-              </span>
-              <span class="txt" id="back-wa">WhatsApp: +91 94516 34370</span>
             </div>
 
             <div class="b-row">
@@ -570,14 +551,6 @@
               </span>
               <span class="txt" id="back-addr">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</span>
             </div>
-          </div>
-
-          <div class="back-qr-col">
-            <div class="back-qr-box">
-              <div id="back-qrcode"></div>
-            </div>
-            <span class="qr-caption">Scan to Connect</span>
-            <span class="qr-subcaption">Enquiry • WhatsApp • Insta • Maps</span>
           </div>
         </div>
       </div>
@@ -622,9 +595,7 @@
         document.getElementById("back-addr").textContent = addr;
 
         const phone = inpPhone.value.trim();
-        const wa = inpWa.value.trim() || phone;
         document.getElementById("back-phone").textContent = phone || "Add Calling Number";
-        document.getElementById("back-wa").textContent = wa ? "WhatsApp: " + wa : "WhatsApp Enquiry";
 
         const targetUrl = buildTargetUrl();
         document.getElementById("preview-connect-link").href = targetUrl;
@@ -634,8 +605,8 @@
         if (typeof QRCode !== "undefined") {
           new QRCode(qrBox, {
             text: targetUrl,
-            width: 126,
-            height: 126,
+            width: 164,
+            height: 164,
             colorDark: "#111116",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M,
