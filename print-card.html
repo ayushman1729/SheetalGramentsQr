@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2-Sided Visiting Card Designer | Sheetal Garments - Deoria</title>
+  <title>2-Sided Visiting Card Studio | Sheetal Garments - Deoria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --maroon-deep: #210610;
-      --maroon: #6b0f2b;
-      --crimson: #9f1239;
-      --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --ink: #181014;
-      --muted: #5f4e55;
+      --obsidian: #111115;
+      --charcoal: #1b1b22;
+      --gold: #dfb852;
+      --gold-soft: #f5df9d;
+      --rose: #be123c;
+      --ink: #141418;
+      --muted: #5b5b66;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", system-ui, sans-serif;
-      background: #f4eef0;
+      background: #eef0f4;
       color: var(--ink);
       padding: 22px 16px 48px;
     }
@@ -31,11 +31,10 @@
       max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 350px 1fr;
       gap: 28px;
       align-items: start;
     }
-
     @media (max-width: 900px) {
       .studio-wrap { grid-template-columns: 1fr; }
     }
@@ -45,13 +44,13 @@
       background: #fff;
       border-radius: 18px;
       padding: 20px;
-      border: 1px solid #e6d5dc;
-      box-shadow: 0 8px 26px rgba(33, 6, 16, 0.06);
+      border: 1px solid #e2e4ea;
+      box-shadow: 0 8px 24px rgba(17, 17, 21, 0.06);
     }
     .panel h1 {
       font-size: 18px;
       font-weight: 800;
-      color: var(--maroon);
+      color: var(--obsidian);
       margin-bottom: 5px;
     }
     .panel p.sub {
@@ -60,29 +59,29 @@
       margin-bottom: 16px;
       line-height: 1.45;
     }
-
     .field { margin-bottom: 11px; }
     .field label {
       display: block;
       font-size: 11.5px;
       font-weight: 700;
-      color: #3a2b31;
+      color: #2d2d36;
       margin-bottom: 4px;
     }
     .field input,
     .field select {
       width: 100%;
       padding: 9px 11px;
-      border: 1.5px solid #dccad1;
+      border: 1.5px solid #d5d8e0;
       border-radius: 10px;
       font-size: 12.5px;
       font-family: inherit;
-      background: #fffdfb;
+      background: #fafbfc;
     }
     .field input:focus,
     .field select:focus {
       outline: none;
-      border-color: var(--crimson);
+      border-color: var(--obsidian);
+      background: #fff;
     }
     .hint {
       font-size: 11px;
@@ -90,7 +89,6 @@
       margin-top: 3px;
       line-height: 1.35;
     }
-
     .btn-stack {
       display: flex;
       flex-direction: column;
@@ -107,19 +105,18 @@
       text-align: center;
       text-decoration: none;
     }
-    .btn-maroon { background: linear-gradient(135deg, var(--crimson), var(--maroon)); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #e5c158, #c59b27); color: #210610; }
-    .btn-dark { background: #210610; color: #fff; }
-    .btn-light { background: #f8f1f3; color: var(--ink); border: 1px solid #dfcbd3; }
+    .btn-gold { background: linear-gradient(135deg, #ecc968, #c99d34); color: #111115; }
+    .btn-dark { background: #111115; color: #fff; }
+    .btn-rose { background: #be123c; color: #fff; }
+    .btn-light { background: #f3f4f8; color: var(--ink); border: 1px solid #d9dce4; }
 
     /* Right Preview Column */
     .cards-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
     }
-
     .card-block {
       display: flex;
       flex-direction: column;
@@ -128,323 +125,344 @@
       width: 100%;
     }
     .side-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: var(--maroon);
+      color: #4b4b57;
     }
 
-    /* Standard 3.5:2 Landscape Visiting Card (525 x 300) */
+    /* Visiting Card Canvas (540 x 308 = 3.5 : 2 Ratio) */
     .biz-card {
-      width: 525px;
+      width: 540px;
       max-width: 100%;
-      height: 300px;
+      height: 308px;
       border-radius: 18px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(33, 6, 16, 0.24);
+      box-shadow: 0 24px 52px rgba(17, 17, 21, 0.22);
     }
 
-    @media (max-width: 560px) {
-      .biz-card { height: 230px; }
-    }
-
-    /* ================= FRONT SIDE (Vibrant Storefront + Velvet Maroon/Gold Nameplate) ================= */
+    /* ================= FRONT SIDE (Matte Obsidian + Champagne Gold + Clear Photo Card) ================= */
     .card-front {
-      background: #1b040c;
+      background: linear-gradient(135deg, #101014 0%, #1c1b22 58%, #26141d 100%);
       color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      text-align: center;
-      border: 1.5px solid rgba(212, 175, 55, 0.85);
-    }
-    .front-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 32%;
-      opacity: 0.95;
-      filter: contrast(1.05) saturate(1.08);
-    }
-    .front-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(20, 4, 10, 0.08) 0%,
-        rgba(24, 5, 12, 0.28) 38%,
-        rgba(42, 7, 20, 0.88) 64%,
-        rgba(27, 4, 13, 0.98) 100%
-      );
-    }
-    .front-gold-frame {
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(243, 229, 171, 0.55);
-      border-radius: 11px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .front-inner {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      padding: 14px 26px 19px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    .front-pill {
-      display: inline-block;
-      border: 1px solid rgba(243, 229, 171, 0.7);
-      background: rgba(24, 5, 12, 0.78);
-      color: var(--gold-light);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    .front-inner h2 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 33px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      color: #fff;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
-      line-height: 1.08;
-    }
-    .front-divider {
-      width: 96px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 1px 0;
-    }
-    .front-sub {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-    }
-    .front-loc {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.88);
-      letter-spacing: 0.3px;
-    }
-
-    /* ================= BACK SIDE (Ivory Details Left + Royal Maroon/Gold QR Pod Right) ================= */
-    .card-back {
-      background: #fffdfb;
-      color: var(--ink);
-      border: 1.5px solid #d4af37;
       display: grid;
-      grid-template-columns: 1fr 188px;
-      padding: 0;
-      gap: 0;
-      align-items: stretch;
-    }
-    .card-back::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: linear-gradient(180deg, #9f1239, #d4af37, #6b0f2b);
-      z-index: 4;
-    }
-    .back-hairline {
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(180, 134, 29, 0.28);
-      border-radius: 11px;
-      pointer-events: none;
-      z-index: 3;
+      grid-template-columns: 204px 1fr;
+      align-items: center;
+      padding: 24px 26px;
+      gap: 22px;
     }
 
-    .back-details-col {
+    /* Subtle sleek corner curves */
+    .f-accent-tr {
+      position: absolute;
+      top: -42px;
+      right: -42px;
+      width: 130px;
+      height: 130px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(223, 184, 82, 0.28), rgba(190, 18, 60, 0.28));
+      border: 1px solid rgba(223, 184, 82, 0.45);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+    .f-accent-bl {
+      position: absolute;
+      bottom: -55px;
+      left: -45px;
+      width: 135px;
+      height: 135px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, rgba(223, 184, 82, 0.16), transparent);
+      border: 1px solid rgba(223, 184, 82, 0.28);
+      transform: rotate(25deg);
+      pointer-events: none;
+    }
+
+    .front-photo-card {
       position: relative;
       z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 9px;
-      min-width: 0;
-      padding: 20px 18px 20px 24px;
-    }
-    .back-brand-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 9px;
-      border-bottom: 1.5px solid #eedbe2;
-      margin-bottom: 2px;
-    }
-    .back-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      height: 248px;
+      border-radius: 14px;
       overflow: hidden;
       border: 2px solid var(--gold);
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(107, 15, 43, 0.16);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      background: #000;
     }
-    .back-thumb img {
+    .front-photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
-    .back-brand-text h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--maroon);
-      line-height: 1.1;
+
+    .front-text-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
     }
-    .back-brand-text span {
+    .front-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+    .front-name-main {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+    .front-name-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 5.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 5px;
+    }
+    .front-rule {
+      width: 64px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 13px 0 11px;
+    }
+    .front-tags {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.45;
+    }
+    .front-city {
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(245, 223, 157, 0.85);
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    /* ================= BACK SIDE (Pure Crisp White Studio Layout + Big Clean QR) ================= */
+    .card-back {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #dfe2e8;
+      display: grid;
+      grid-template-columns: 126px 1fr 154px;
+      padding: 22px 24px;
+      gap: 18px;
+      align-items: center;
+    }
+    .b-curve-bl {
+      position: absolute;
+      bottom: -44px;
+      left: -34px;
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #111115, #2b2b34);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+    .b-curve-tr {
+      position: absolute;
+      top: -46px;
+      right: -36px;
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--gold), #c89b2b);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+
+    /* Left Brand Column */
+    .back-left {
+      position: relative;
+      z-index: 2;
+      border-right: 1.5px solid #e6e8ee;
+      padding-right: 14px;
+      height: 196px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .sg-crest {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #111115;
+      border: 2px solid var(--gold);
+      color: var(--gold-soft);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(17, 17, 21, 0.16);
+    }
+    .back-left h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.15;
+    }
+    .back-left span {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #a17415;
+    }
+
+    /* Middle Contact Column */
+    .back-mid {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .mid-head {
+      margin-bottom: 2px;
+    }
+    .mid-head strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+    .mid-head span {
       display: block;
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: #9a6b00;
-      margin-top: 2px;
-    }
-    .back-hours-pill {
-      display: inline-block;
-      margin-top: 3px;
-      background: #fdf2f4;
-      border: 1px solid #f2cfd9;
-      color: var(--maroon);
-      font-size: 8.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      color: #a17415;
+      margin-top: 1px;
     }
 
     .b-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 11.5px;
-      color: #1f1217;
-      font-weight: 700;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #202028;
       line-height: 1.25;
     }
     .b-ico {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
-    .b-ico svg {
-      width: 13px;
-      height: 13px;
-      fill: currentColor;
-    }
-    .b-ico.ico-call { background: linear-gradient(135deg, #9f1239, #6b0f2b); }
+    .b-ico svg { width: 12px; height: 12px; fill: currentColor; }
+    .b-ico.ico-call { background: #111115; }
     .b-ico.ico-wa   { background: linear-gradient(135deg, #25d366, #128c7e); }
-    .b-ico.ico-loc  { background: linear-gradient(135deg, #ea4335, #c5221f); }
+    .b-ico.ico-loc  { background: #dc2626; }
+    .b-ico.ico-time { background: #b45309; }
 
-    .b-row span.txt {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .b-row.wrap-row {
-      align-items: flex-start;
-    }
+    .b-row.wrap-row { align-items: flex-start; }
     .b-row.wrap-row span.txt {
-      white-space: normal;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.32;
-      color: #3a2a30;
+      font-size: 9.5px;
+      line-height: 1.3;
+      color: #41414d;
     }
 
-    .back-qr-wrap {
+    /* Right QR Column */
+    .back-qr-col {
       position: relative;
       z-index: 2;
-      background: linear-gradient(160deg, #240712 0%, #5c0d26 58%, #7d1134 100%);
-      border-left: 2.5px solid var(--gold);
-      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      height: 100%;
+      gap: 6px;
     }
     .back-qr-box {
-      padding: 8px;
-      background: #ffffff;
-      border: 2px solid var(--gold);
-      border-radius: 13px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      padding: 7px;
+      background: #fff;
+      border: 2px solid #111115;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(17, 17, 21, 0.1);
     }
     #back-qrcode {
-      width: 132px;
-      height: 132px;
+      width: 126px;
+      height: 126px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .qr-caption {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--obsidian);
       text-align: center;
-      line-height: 1.2;
     }
     .qr-subcaption {
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
       text-align: center;
       margin-top: -4px;
     }
 
-    @media (max-width: 560px) {
-      .front-inner { padding: 10px 14px 13px; gap: 3px; }
-      .front-pill { font-size: 7.5px; padding: 2px 8px; }
-      .front-inner h2 { font-size: 24px; }
-      .front-sub { font-size: 8.5px; }
-      .front-loc { font-size: 8px; }
-      .card-back {
-        grid-template-columns: 1fr 130px;
+    @media (max-width: 580px) {
+      .biz-card { height: 224px; }
+      .card-front {
+        grid-template-columns: 140px 1fr;
+        padding: 14px 16px;
+        gap: 14px;
       }
-      .back-details-col { gap: 5px; padding: 12px 10px 12px 14px; }
-      .back-brand-head { gap: 7px; padding-bottom: 5px; }
-      .back-thumb { width: 34px; height: 34px; border-radius: 8px; }
-      .back-brand-text h3 { font-size: 14px; }
-      .back-brand-text span { font-size: 7.5px; }
-      .back-hours-pill { font-size: 7px; padding: 1px 5px; }
-      .back-qr-wrap { padding: 10px 8px; gap: 4px; }
-      .back-qr-box { padding: 5px; border-radius: 10px; }
-      #back-qrcode { width: 92px; height: 92px; }
-      #back-qrcode img, #back-qrcode canvas { width: 92px !important; height: 92px !important; }
-      .b-row { font-size: 9.5px; gap: 6px; }
-      .b-row.wrap-row span.txt { font-size: 8px; }
-      .b-ico { width: 18px; height: 18px; border-radius: 5px; }
-      .b-ico svg { width: 10px; height: 10px; }
-      .qr-caption { font-size: 8px; }
+      .front-photo-card { height: 184px; border-radius: 11px; }
+      .front-kicker { font-size: 7.5px; letter-spacing: 1.3px; margin-bottom: 3px; }
+      .front-name-main { font-size: 27px; }
+      .front-name-sub { font-size: 9.5px; letter-spacing: 3.5px; }
+      .front-rule { margin: 8px 0; width: 44px; }
+      .front-tags { font-size: 9px; }
+      .front-city { font-size: 8px; margin-top: 5px; }
+
+      .card-back {
+        grid-template-columns: 82px 1fr 106px;
+        padding: 12px 12px;
+        gap: 10px;
+      }
+      .back-left { height: 150px; padding-right: 8px; gap: 5px; }
+      .sg-crest { width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
+      .back-left h3 { font-size: 11.5px; }
+      .back-left span { font-size: 7px; }
+      .back-mid { gap: 5px; }
+      .mid-head strong { font-size: 12px; }
+      .mid-head span { font-size: 7.5px; }
+      .b-row { font-size: 9px; gap: 5px; }
+      .b-row.wrap-row span.txt { font-size: 7.8px; }
+      .b-ico { width: 17px; height: 17px; border-radius: 5px; }
+      .b-ico svg { width: 9px; height: 9px; }
+      .back-qr-box { padding: 4px; border-radius: 9px; }
+      #back-qrcode { width: 84px; height: 84px; }
+      #back-qrcode img, #back-qrcode canvas { width: 84px !important; height: 84px !important; }
+      .qr-caption { font-size: 7.5px; }
       .qr-subcaption { display: none; }
     }
 
@@ -453,7 +471,7 @@
       .panel, .side-label { display: none !important; }
       .studio-wrap { display: block; }
       .cards-stage { gap: 18mm; }
-      .biz-card { box-shadow: none; border: 1px solid #cbd5e1; page-break-inside: avoid; }
+      .biz-card { box-shadow: none; border: 1px solid #d1d5db; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -462,13 +480,13 @@
     <!-- Left Controls -->
     <aside class="panel">
       <h1>2-Sided Visiting Card Studio</h1>
-      <p class="sub">Samne aapki real showroom photo &amp; naam, aur peeche contact details + QR code. Scan karte hi customer Connect &amp; Enquiry page khulega!</p>
+      <p class="sub">Matte Black &amp; Champagne Gold Front + Crisp White Back — clean studio design with real shop photo &amp; high-visibility QR.</p>
 
       <div class="field">
-        <label for="front-img-select">Front Card Background Photo</label>
+        <label for="front-img-select">Front Card Photo</label>
         <select id="front-img-select">
-          <option value="assets/boutique.jpg">SHEETAL Showroom Front</option>
           <option value="assets/bridal.jpg">Bridal Lehenga Display</option>
+          <option value="assets/boutique.jpg">SHEETAL Showroom Front</option>
           <option value="assets/ethnic.jpg">Ethnic Wear Showroom</option>
           <option value="assets/interior.jpg">Showroom Counter Interior</option>
         </select>
@@ -476,34 +494,29 @@
 
       <div class="field">
         <label for="inp-phone">Calling Number</label>
-        <input id="inp-phone" type="tel" placeholder="+91 98XXXXXXXX" />
+        <input id="inp-phone" type="tel" placeholder="+91 94516 34370" />
       </div>
 
       <div class="field">
         <label for="inp-wa">WhatsApp Number</label>
-        <input id="inp-wa" type="tel" placeholder="+91 98XXXXXXXX" />
-      </div>
-
-      <div class="field">
-        <label for="inp-ig">Instagram Handle / Link</label>
-        <input id="inp-ig" type="text" placeholder="@sheetalgarments_deoria" />
+        <input id="inp-wa" type="tel" placeholder="+91 94516 34370" />
       </div>
 
       <div class="field">
         <label for="inp-addr">Shop Address</label>
-        <input id="inp-addr" type="text" placeholder="Deoria, Uttar Pradesh" />
+        <input id="inp-addr" type="text" placeholder="Near Central Bank of India, Raghav Nagar, Deoria, UP 274001" />
       </div>
 
       <div class="field">
-        <label for="inp-card-url">QR Scan Target URL (Customer Connect &amp; Enquiry Page)</label>
+        <label for="inp-card-url">QR Scan Target URL (Customer Connect &amp; Enquiry)</label>
         <input id="inp-card-url" type="url" />
-        <p class="hint">Customer jab back-side QR scan karega, to ye Connect + Enquiry page khulega.</p>
+        <p class="hint">Customer QR scan karke seedha Enquiry, WhatsApp, Instagram &amp; Location page par jayega.</p>
       </div>
 
       <div class="btn-stack">
-        <button id="update-cards-btn" class="btn btn-maroon" type="button">🔄 Update Card &amp; QR</button>
+        <button id="update-cards-btn" class="btn btn-dark" type="button">🔄 Update Card &amp; QR</button>
         <button id="dl-front-btn" class="btn btn-gold" type="button">⬇️ Download Front Card (PNG)</button>
-        <button id="dl-back-btn" class="btn btn-dark" type="button">⬇️ Download Back Card (PNG)</button>
+        <button id="dl-back-btn" class="btn btn-rose" type="button">⬇️ Download Back Card (PNG)</button>
         <button id="print-both-btn" class="btn btn-light" type="button">🖨️ Print Both Sides / PDF</button>
         <a id="preview-connect-link" href="card.html" target="_blank" class="btn btn-light">👀 Preview Customer Enquiry Page</a>
       </div>
@@ -515,16 +528,20 @@
       <div class="card-block">
         <span class="side-label">Front Side (Samne ka Hisaa)</span>
         <div class="biz-card card-front" id="card-front">
-          <img id="front-bg-img" class="front-bg-img" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
-          <div class="front-vignette"></div>
-          <div class="front-gold-frame"></div>
+          <div class="f-accent-tr"></div>
+          <div class="f-accent-bl"></div>
 
-          <div class="front-inner">
-            <span class="front-pill">Women Ethnic &amp; Bridal Boutique</span>
-            <h2 id="front-biz-name">Sheetal Garments</h2>
-            <div class="front-divider"></div>
-            <p class="front-sub">Bridal Lehenga • Sarees • Ethnic Wear</p>
-            <p class="front-loc" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
+          <div class="front-photo-card">
+            <img id="front-bg-img" src="assets/bridal.jpg" alt="Sheetal Garments Collection" />
+          </div>
+
+          <div class="front-text-col">
+            <span class="front-kicker">Women Ethnic &amp; Bridal Studio</span>
+            <h2 class="front-name-main">Sheetal</h2>
+            <div class="front-name-sub">Garments</div>
+            <div class="front-rule"></div>
+            <p class="front-tags">Designer Bridal Lehenga • Sarees • Ethnic Wear</p>
+            <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
           </div>
         </div>
       </div>
@@ -533,18 +550,19 @@
       <div class="card-block">
         <span class="side-label">Back Side (Peeche Details + Big QR Code)</span>
         <div class="biz-card card-back" id="card-back">
-          <div class="back-hairline"></div>
+          <div class="b-curve-bl"></div>
+          <div class="b-curve-tr"></div>
 
-          <div class="back-details-col">
-            <div class="back-brand-head">
-              <div class="back-thumb">
-                <img src="assets/bridal.jpg" alt="Bridal Lehenga Collection" />
-              </div>
-              <div class="back-brand-text">
-                <h3 id="back-biz-name">Sheetal Garments</h3>
-                <span>Bridal Lehenga &amp; Women Ethnic</span>
-                <div class="back-hours-pill">Open Daily • 9:00 AM – 9:00 PM</div>
-              </div>
+          <div class="back-left">
+            <div class="sg-crest">SG</div>
+            <h3>Sheetal Garments</h3>
+            <span>Deoria • UP</span>
+          </div>
+
+          <div class="back-mid">
+            <div class="mid-head">
+              <strong>Connect &amp; Enquire</strong>
+              <span>Women Clothing &amp; Bridal Wear</span>
             </div>
 
             <div class="b-row">
@@ -561,6 +579,13 @@
               <span class="txt" id="back-wa">WhatsApp: +91 94516 34370</span>
             </div>
 
+            <div class="b-row">
+              <span class="b-ico ico-time" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.41l3.29 3.3-1.41 1.41L11 13.24V7h2v5.41z"/></svg>
+              </span>
+              <span class="txt">Open Daily: 9:00 AM – 9:00 PM</span>
+            </div>
+
             <div class="b-row wrap-row">
               <span class="b-ico ico-loc" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
@@ -569,7 +594,7 @@
             </div>
           </div>
 
-          <div class="back-qr-wrap">
+          <div class="back-qr-col">
             <div class="back-qr-box">
               <div id="back-qrcode"></div>
             </div>
@@ -592,36 +617,22 @@
       const frontImgSelect = document.getElementById("front-img-select");
       const inpPhone = document.getElementById("inp-phone");
       const inpWa = document.getElementById("inp-wa");
-      const inpIg = document.getElementById("inp-ig");
       const inpAddr = document.getElementById("inp-addr");
       const inpCardUrl = document.getElementById("inp-card-url");
 
       inpPhone.value = cfg.phone || "";
       inpWa.value = cfg.whatsapp || cfg.phone || "";
-      inpIg.value = cfg.instagramUrl || "";
-      inpAddr.value = cfg.address || "Deoria, Uttar Pradesh";
+      inpAddr.value = cfg.address || "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001";
       inpCardUrl.value = defaultCardUrl;
-
-      function formatIgLabel(raw) {
-        const val = (raw || "").trim();
-        if (!val) return "Instagram Profile";
-        if (/^https?:\/\//i.test(val)) {
-          const h = val.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/.*$/, "");
-          return h ? "@" + h : val;
-        }
-        return val.startsWith("@") ? val : "@" + val;
-      }
 
       function buildTargetUrl() {
         const base = inpCardUrl.value.trim() || defaultCardUrl;
         const q = new URLSearchParams();
         const phone = inpPhone.value.trim();
         const wa = inpWa.value.trim();
-        const ig = inpIg.value.trim();
         const addr = inpAddr.value.trim();
         if (phone && phone !== cfg.phone) q.set("phone", phone);
         if (wa && wa !== phone && wa !== cfg.whatsapp) q.set("wa", wa);
-        if (ig && ig !== cfg.instagramUrl) q.set("ig", ig);
         if (addr && addr !== cfg.address) q.set("addr", addr);
         const qs = q.toString();
         if (!qs) return base;
@@ -630,12 +641,8 @@
 
       function renderCards() {
         document.getElementById("front-bg-img").src = frontImgSelect.value;
-        if (cfg.businessName) {
-          document.getElementById("front-biz-name").textContent = cfg.businessName;
-          document.getElementById("back-biz-name").textContent = cfg.businessName;
-        }
 
-        const addr = inpAddr.value.trim() || "Deoria, Uttar Pradesh";
+        const addr = inpAddr.value.trim() || "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001";
         document.getElementById("front-loc").textContent = addr;
         document.getElementById("back-addr").textContent = addr;
 
@@ -652,9 +659,9 @@
         if (typeof QRCode !== "undefined") {
           new QRCode(qrBox, {
             text: targetUrl,
-            width: 132,
-            height: 132,
-            colorDark: "#210610",
+            width: 126,
+            height: 126,
+            colorDark: "#111115",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M,
           });
