@@ -66,7 +66,8 @@
       color: #2d2d36;
       margin-bottom: 4px;
     }
-    .field input {
+    .field input,
+    .field select {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid #d5d8e0;
@@ -75,7 +76,8 @@
       font-family: inherit;
       background: #fafbfc;
     }
-    .field input:focus {
+    .field input:focus,
+    .field select:focus {
       outline: none;
       border-color: var(--obsidian);
       background: #fff;
@@ -140,111 +142,79 @@
       box-shadow: 0 24px 52px rgba(17, 17, 21, 0.22);
     }
 
-    /* ================= FRONT SIDE (Pure Typographic & Monogram Matte Obsidian + Gold) ================= */
+    /* ================= FRONT SIDE (Framed Shop Photo Top + Matte Obsidian & Gold Nameplate Bottom) ================= */
     .card-front {
-      background: linear-gradient(135deg, #101014 0%, #1c1b22 55%, #241019 100%);
+      background: linear-gradient(155deg, #101014 0%, #1c1b22 60%, #241019 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 26px 36px;
+      justify-content: space-between;
+      padding: 14px 16px 15px;
+      gap: 10px;
+      border: 1.5px solid rgba(223, 184, 82, 0.55);
     }
-
-    /* Clean geometric corner curves (inspired by reference card) */
-    .f-curve-tl,
-    .f-curve-br {
-      position: absolute;
-      width: 128px;
-      height: 128px;
-      border-radius: 36px;
-      pointer-events: none;
-    }
-    .f-curve-tl {
-      top: -54px;
-      left: -46px;
-      background: linear-gradient(135deg, var(--rose), var(--gold));
-      transform: rotate(22deg);
-    }
-    .f-curve-br {
-      bottom: -54px;
-      right: -46px;
-      background: linear-gradient(135deg, var(--gold), var(--rose));
-      transform: rotate(22deg);
-    }
-    .f-hairline {
-      position: absolute;
-      inset: 11px;
-      border: 1px solid rgba(223, 184, 82, 0.28);
+    .front-photo-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 158px;
       border-radius: 12px;
-      pointer-events: none;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    .front-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
     .front-center {
       position: relative;
       z-index: 2;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    /* Geometric SG Luxury Crest Mark */
-    .brand-emblem {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      transform: rotate(45deg);
+      text-align: center;
     }
-    .brand-emblem span {
-      transform: rotate(-45deg);
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      letter-spacing: 1px;
-    }
-
     .front-name-main {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 38px;
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: #ffffff;
       line-height: 1.05;
     }
     .front-name-sub {
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 6px;
+      letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .front-rule {
-      width: 82px;
+      width: 72px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 11px 0 9px;
+      margin: 6px 0 5px;
     }
     .front-tags {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: 1.1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.88);
     }
     .front-city {
-      font-size: 10px;
-      color: rgba(245, 223, 157, 0.82);
-      margin-top: 5px;
+      font-size: 9.5px;
+      color: rgba(245, 223, 157, 0.88);
+      margin-top: 3px;
     }
 
     /* ================= BACK SIDE (Big QR Left + Clean Details Right) ================= */
@@ -409,14 +379,13 @@
 
     @media (max-width: 580px) {
       .biz-card { height: 224px; }
-      .card-front { padding: 16px 20px; }
-      .brand-emblem { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
-      .brand-emblem span { font-size: 18px; }
-      .front-name-main { font-size: 28px; }
-      .front-name-sub { font-size: 9.5px; letter-spacing: 3px; margin-top: 4px; }
-      .front-rule { margin: 7px 0 6px; width: 56px; }
-      .front-tags { font-size: 8.5px; }
-      .front-city { font-size: 8px; }
+      .card-front { padding: 10px 12px 11px; gap: 6px; }
+      .front-photo-frame { height: 110px; border-radius: 9px; }
+      .front-name-main { font-size: 20px; }
+      .front-name-sub { font-size: 7.5px; letter-spacing: 2px; margin-top: 2px; }
+      .front-rule { margin: 4px 0 3px; width: 48px; }
+      .front-tags { font-size: 7.5px; }
+      .front-city { font-size: 7.5px; margin-top: 2px; }
 
       .card-back {
         grid-template-columns: 140px 1fr;
@@ -457,6 +426,16 @@
       <p class="sub">Clean Luxury Monogram Front + Crisp White Back with Call, WhatsApp, Address &amp; Scan-to-Connect QR.</p>
 
       <div class="field">
+        <label for="front-img-select">Front Card Shop Photo</label>
+        <select id="front-img-select">
+          <option value="assets/boutique.jpg">SHEETAL Showroom Front</option>
+          <option value="assets/ethnic.jpg">Ethnic Wear Showroom</option>
+          <option value="assets/interior.jpg">Showroom Counter Interior</option>
+          <option value="assets/bridal.jpg">Party Wear Display</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="inp-phone">Calling Number</label>
         <input id="inp-phone" type="tel" placeholder="+91 94516 34370" />
       </div>
@@ -492,12 +471,11 @@
       <div class="card-block">
         <span class="side-label">Front Side (Samne ka Hisaa)</span>
         <div class="biz-card card-front" id="card-front">
-          <div class="f-curve-tl"></div>
-          <div class="f-curve-br"></div>
-          <div class="f-hairline"></div>
+          <div class="front-photo-frame">
+            <img id="front-bg-img" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
+          </div>
 
           <div class="front-center">
-            <div class="brand-emblem"><span>SG</span></div>
             <h2 class="front-name-main">Sheetal Garments</h2>
             <div class="front-name-sub">Ethnic &amp; Casual Women’s Wear</div>
             <div class="front-rule"></div>
@@ -565,6 +543,7 @@
       const cfg = window.APP_CONFIG || {};
       const defaultCardUrl = window.location.href.replace(/print-card\.html.*$/, "card.html");
 
+      const frontImgSelect = document.getElementById("front-img-select");
       const inpPhone = document.getElementById("inp-phone");
       const inpWa = document.getElementById("inp-wa");
       const inpAddr = document.getElementById("inp-addr");
@@ -590,6 +569,7 @@
       }
 
       function renderCards() {
+        document.getElementById("front-bg-img").src = frontImgSelect.value;
         const addr = inpAddr.value.trim() || "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001";
         document.getElementById("front-loc").textContent = addr;
         document.getElementById("back-addr").textContent = addr;
@@ -626,6 +606,7 @@
         a.click();
       }
 
+      frontImgSelect.addEventListener("change", renderCards);
       document.getElementById("update-cards-btn").addEventListener("click", renderCards);
       document.getElementById("dl-front-btn").addEventListener("click", () =>
         downloadElement(document.getElementById("card-front"), "sheetal-garments-card-front.png")
