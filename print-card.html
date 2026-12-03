@@ -853,9 +853,10 @@
 
       <div class="btn-stack">
         <button id="update-cards-btn" class="btn btn-plum" type="button">🔄 Update Card &amp; QR</button>
+        <button id="dl-pdf-btn" class="btn btn-plum" type="button">📄 Download PDF (Front + Back, 3.5"×2")</button>
         <button id="dl-front-btn" class="btn btn-gold" type="button">⬇️ Download Front PNG (3.5"×2")</button>
         <button id="dl-back-btn" class="btn btn-dark" type="button">⬇️ Download Back PNG (3.5"×2")</button>
-        <button id="print-both-btn" class="btn btn-light" type="button">🖨️ Print Both Sides / PDF (3.5"×2")</button>
+        <button id="print-both-btn" class="btn btn-light" type="button">🖨️ Browser Print Dialog</button>
         <a id="preview-connect-link" href="card.html" target="_blank" class="btn btn-light">👀 Preview Customer Scan Page</a>
         <p style="font-size:11px;color:#6e4e5c;text-align:center;margin-top:2px;">
           Standard Print Size: <strong>1050 × 600 px</strong> (3.5" × 2" @ 300 DPI)
@@ -960,6 +961,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="config.js"></script>
   <script>
     (function () {
@@ -1119,13 +1121,8 @@
         });
       });
 
-      // Exports at exact 1050 x 600 px (Standard 3.5" x 2" Visiting Card @ 300 DPI) on all devices
-      async function downloadElement(el, filename) {
-        if (typeof html2canvas === "undefined") {
-          window.print();
-          return;
-        }
-
+      // Renders a card at exact 1050 x 600 px (Standard 3.5" x 2" Visiting Card @ 300 DPI) on all devices
+      async function renderExportCanvas(el) {
         const isBack = el.id === "card-back";
         const host = document.createElement("div");
         host.className = `cards-stage is-exporting-stage ${activeDesign} ${activeShape} ${activePal}`;
@@ -1158,51 +1155,90 @@
             useCORS: true,
           });
 
-          let finalCanvas = rawCanvas;
-          if (activeShape === "shape-hangtag") {
-            finalCanvas = document.createElement("canvas");
-            finalCanvas.width = 1050;
-            finalCanvas.height = 600;
-            const ctx = finalCanvas.getContext("2d");
-            ctx.drawImage(rawCanvas, 0, 0, 1050, 600);
-            ctx.globalCompositeOperation = "destination-in";
-            ctx.beginPath();
-            if (!isBack) {
-              ctx.moveTo(0, 0);
-              ctx.lineTo(1050 - 72, 0);
-              ctx.lineTo(1050, 84);
-              ctx.lineTo(1050, 600 - 84);
-              ctx.lineTo(1050 - 72, 600);
-              ctx.lineTo(0, 600);
-            } else {
-              ctx.moveTo(72, 0);
-              ctx.lineTo(1050, 0);
-              ctx.lineTo(1050, 600);
-              ctx.lineTo(72, 600);
-              ctx.lineTo(0, 600 - 84);
-              ctx.lineTo(0, 84);
-            }
-            ctx.closePath();
-            ctx.fill();
+          if (activeShape !== "shape-hangtag") return rawCanvas;
 
-            // Punch transparent tag eyelet hole
-            ctx.globalCompositeOperation = "destination-out";
-            ctx.beginPath();
-            const holeX = isBack ? 35 : 1050 - 43;
-            ctx.arc(holeX, 300, 14, 0, Math.PI * 2);
-            ctx.fill();
+          const masked = document.createElement("canvas");
+          masked.width = 1050;
+          masked.height = 600;
+          const ctx = masked.getContext("2d");
+          ctx.drawImage(rawCanvas, 0, 0, 1050, 600);
+          ctx.globalCompositeOperation = "destination-in";
+          ctx.beginPath();
+          if (!isBack) {
+            ctx.moveTo(0, 0);
+            ctx.lineTo(1050 - 72, 0);
+            ctx.lineTo(1050, 84);
+            ctx.lineTo(1050, 600 - 84);
+            ctx.lineTo(1050 - 72, 600);
+            ctx.lineTo(0, 600);
+          } else {
+            ctx.moveTo(72, 0);
+            ctx.lineTo(1050, 0);
+            ctx.lineTo(1050, 600);
+            ctx.lineTo(72, 600);
+            ctx.lineTo(0, 600 - 84);
+            ctx.lineTo(0, 84);
           }
+          ctx.closePath();
+          ctx.fill();
 
-          const a = document.createElement("a");
-          a.href = finalCanvas.toDataURL("image/png");
-          a.download = filename;
-          a.click();
+          // Punch transparent tag eyelet hole
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(isBack ? 35 : 1050 - 43, 300, 14, 0, Math.PI * 2);
+          ctx.fill();
+          return masked;
         } finally {
           document.body.removeChild(host);
         }
       }
 
+      async function downloadElement(el, filename) {
+        if (typeof html2canvas === "undefined") {
+          window.print();
+          return;
+        }
+        const canvas = await renderExportCanvas(el);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = filename;
+        a.click();
+      }
+
+      async function downloadPdf() {
+        if (typeof html2canvas === "undefined" || !window.jspdf || !window.jspdf.jsPDF) {
+          window.print();
+          return;
+        }
+        const btn = document.getElementById("dl-pdf-btn");
+        const prevText = btn.textContent;
+        btn.textContent = "⏳ Generating 3.5\"×2\" PDF...";
+        btn.disabled = true;
+        try {
+          const frontCanvas = await renderExportCanvas(document.getElementById("card-front"));
+          const backCanvas = await renderExportCanvas(document.getElementById("card-back"));
+
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            orientation: "landscape",
+            unit: "in",
+            format: [3.5, 2],
+          });
+
+          pdf.addImage(frontCanvas.toDataURL("image/png"), "PNG", 0, 0, 3.5, 2, undefined, "FAST");
+          pdf.addPage([3.5, 2], "landscape");
+          pdf.addImage(backCanvas.toDataURL("image/png"), "PNG", 0, 0, 3.5, 2, undefined, "FAST");
+
+          const slug = activeDesign.replace("design-", "");
+          pdf.save(`sheetal-garments-${slug}-card.pdf`);
+        } finally {
+          btn.textContent = prevText;
+          btn.disabled = false;
+        }
+      }
+
       document.getElementById("update-cards-btn").addEventListener("click", renderCards);
+      document.getElementById("dl-pdf-btn").addEventListener("click", downloadPdf);
       document.getElementById("dl-front-btn").addEventListener("click", () =>
         downloadElement(document.getElementById("card-front"), "sheetal-garments-card-front.png")
       );
