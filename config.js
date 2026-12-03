@@ -16,7 +16,7 @@ window.APP_CONFIG = {
   phone: "+91 94516 34370",
   whatsapp: "+91 94516 34370",
   instagramUrl: "", // e.g. "https://instagram.com/sheetalgarments_deoria"
-  timings: "10:00 AM – 9:00 PM",
+  timings: "9:00 AM – 9:00 PM",
 
   // Direct Google Business "Ask for reviews" link for Sheetal Garments:
   googleReviewUrl: "https://g.page/r/CarA6xLDN1tqEAE/review",
