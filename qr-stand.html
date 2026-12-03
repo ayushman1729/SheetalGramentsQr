@@ -68,8 +68,8 @@
     }
     .mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: #f8f1f3;
       padding: 4px;
       border-radius: 10px;
@@ -77,9 +77,9 @@
     .mode-btn {
       border: none;
       background: transparent;
-      padding: 8px 10px;
+      padding: 8px 6px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
@@ -259,8 +259,9 @@
       <div class="field">
         <label>QR Code Type</label>
         <div class="mode-switch">
-          <button type="button" class="mode-btn active" data-qr-mode="picker">Comment Picker Page</button>
-          <button type="button" class="mode-btn" data-qr-mode="direct">Direct Google Link</button>
+          <button type="button" class="mode-btn active" data-qr-mode="picker">Review Picker</button>
+          <button type="button" class="mode-btn" data-qr-mode="direct">Google Link</button>
+          <button type="button" class="mode-btn" data-qr-mode="instagram">Instagram QR</button>
         </div>
         <p class="hint" id="mode-hint">
           Recommended: Customer ko ready-made comments dikhenge jinhe 1 tap mein copy karke Google par paste kar sakte hain.
@@ -269,17 +270,25 @@
 
       <div class="field" id="page-url-field">
         <label for="page-url">1. Review Page URL (Jahan website host ki hai)</label>
-        <input id="page-url" type="url" placeholder="https://sheetalgarments.netlify.app" />
+        <input id="page-url" type="url" placeholder="https://sheetalgramentsqr.vercel.app/index.html" />
         <p class="hint">
-          Note: Customer ke phone se scan karne ke liye is folder ko Netlify / Vercel / GitHub Pages par free host karein aur uska link yahan dalein.
+          Note: Customer ke phone se scan karne ke liye is folder ko Vercel / Netlify par live karein aur uska link yahan dalein.
         </p>
       </div>
 
-      <div class="field">
+      <div class="field" id="google-url-field">
         <label for="google-url">2. Google "Ask for Reviews" Link</label>
         <input id="google-url" type="url" placeholder="https://g.page/r/CarA6xLDN1tqEAE/review" />
         <p class="hint">
           Aapka direct Google Review link (<code>https://g.page/r/CarA6xLDN1tqEAE/review</code>) already set hai.
+        </p>
+      </div>
+
+      <div class="field" id="insta-url-field">
+        <label for="insta-url">3. Instagram Profile Link (Instagram QR ke liye)</label>
+        <input id="insta-url" type="url" placeholder="https://www.instagram.com/sheetalgarmentsdeoria" />
+        <p class="hint">
+          Aapka Instagram link (<code>@sheetalgarmentsdeoria</code>) already set hai.
         </p>
       </div>
 
@@ -302,9 +311,9 @@
           <div class="loc" id="standee-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</div>
         </div>
         <div class="standee-body">
-          <div class="google-stars">★★★★★</div>
-          <div class="cta-title">Scan &amp; Review Us on Google</div>
-          <div class="cta-hindi">स्कैन करें और 10 सेकंड में अपना रिव्यू दें</div>
+          <div class="google-stars" id="standee-stars">★★★★★</div>
+          <div class="cta-title" id="standee-title">Scan &amp; Review Us on Google</div>
+          <div class="cta-hindi" id="standee-hindi">स्कैन करें और 10 सेकंड में अपना रिव्यू दें</div>
 
           <div class="qr-box">
             <div id="qrcode"></div>
@@ -331,7 +340,13 @@
     (function () {
       const pageUrlInput = document.getElementById("page-url");
       const googleUrlInput = document.getElementById("google-url");
+      const instaUrlInput = document.getElementById("insta-url");
       const pageUrlField = document.getElementById("page-url-field");
+      const googleUrlField = document.getElementById("google-url-field");
+      const instaUrlField = document.getElementById("insta-url-field");
+      const standeeStars = document.getElementById("standee-stars");
+      const standeeTitle = document.getElementById("standee-title");
+      const standeeHindi = document.getElementById("standee-hindi");
       const modeHint = document.getElementById("mode-hint");
       const standeeSteps = document.getElementById("standee-steps");
       const qrContainer = document.getElementById("qrcode");
@@ -346,8 +361,14 @@
       if (window.APP_CONFIG && window.APP_CONFIG.googleReviewUrl) {
         googleUrlInput.value = window.APP_CONFIG.googleReviewUrl;
       }
+      if (window.APP_CONFIG && window.APP_CONFIG.instagramUrl) {
+        instaUrlInput.value = window.APP_CONFIG.instagramUrl;
+      }
 
       function buildFinalUrl() {
+        if (qrMode === "instagram") {
+          return instaUrlInput.value.trim() || "https://www.instagram.com/sheetalgarmentsdeoria";
+        }
         const gUrl = googleUrlInput.value.trim();
         if (qrMode === "direct") {
           return gUrl || defaultPageUrl;
@@ -361,9 +382,33 @@
       }
 
       function updateStepsText() {
-        if (qrMode === "direct") {
+        if (qrMode === "instagram") {
+          modeHint.textContent = "Instagram Mode: Customer QR scan karke seedha @sheetalgarmentsdeoria Instagram page par pahuchega.";
+          pageUrlField.style.opacity = "0.5";
+          googleUrlField.style.opacity = "0.5";
+          instaUrlField.style.opacity = "1";
+          standeeStars.textContent = "📸 @sheetalgarmentsdeoria";
+          standeeStars.style.fontSize = "15px";
+          standeeStars.style.letterSpacing = "0.3px";
+          standeeStars.style.color = "#c13584";
+          standeeTitle.textContent = "Follow Us on Instagram";
+          standeeHindi.textContent = "नए ब्राइडल लहंगे और एथनिक कलेक्शन देखें";
+          standeeSteps.innerHTML = `
+            <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
+            <div><span class="s-num">2</span> Instagram पर @sheetalgarmentsdeoria खोलें</div>
+            <div><span class="s-num">3</span> Follow करें और लेटेस्ट डिज़ाइन व ऑफर्स देखें</div>
+          `;
+        } else if (qrMode === "direct") {
           modeHint.textContent = "Direct Mode: QR seedhe aapka Google link kholega (bina website host kiye bhi kaam karta hai).";
           pageUrlField.style.opacity = "0.5";
+          googleUrlField.style.opacity = "1";
+          instaUrlField.style.opacity = "0.5";
+          standeeStars.textContent = "★★★★★";
+          standeeStars.style.fontSize = "26px";
+          standeeStars.style.letterSpacing = "3px";
+          standeeStars.style.color = "#f59e0b";
+          standeeTitle.textContent = "Scan & Review Us on Google";
+          standeeHindi.textContent = "स्कैन करें और 10 सेकंड में अपना रिव्यू दें";
           standeeSteps.innerHTML = `
             <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
             <div><span class="s-num">2</span> Google पर जाकर 5 Stars (★★★★★) चुनें</div>
@@ -372,6 +417,14 @@
         } else {
           modeHint.textContent = "Recommended: Customer ko ready-made comments dikhenge jinhe 1 tap mein copy karke Google par paste kar sakte hain.";
           pageUrlField.style.opacity = "1";
+          googleUrlField.style.opacity = "1";
+          instaUrlField.style.opacity = "0.5";
+          standeeStars.textContent = "★★★★★";
+          standeeStars.style.fontSize = "26px";
+          standeeStars.style.letterSpacing = "3px";
+          standeeStars.style.color = "#f59e0b";
+          standeeTitle.textContent = "Scan & Review Us on Google";
+          standeeHindi.textContent = "स्कैन करें और 10 सेकंड में अपना रिव्यू दें";
           standeeSteps.innerHTML = `
             <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
             <div><span class="s-num">2</span> स्क्रीन पर दिख रहे अच्छे Comments में से एक चुनें</div>

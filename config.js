@@ -15,7 +15,7 @@ window.APP_CONFIG = {
   address: "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001",
   phone: "+91 94516 34370",
   whatsapp: "+91 94516 34370",
-  instagramUrl: "", // e.g. "https://instagram.com/sheetalgarments_deoria"
+  instagramUrl: "https://www.instagram.com/sheetalgarmentsdeoria?bqrl=MXBzdHd5MXptYXZzeg%3D%3D&utm_source=qr",
   timings: "9:00 AM – 9:00 PM",
 
   // Direct Google Business "Ask for reviews" link for Sheetal Garments:
