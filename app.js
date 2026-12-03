@@ -33,7 +33,7 @@
   const openGoogleLinkEl = document.getElementById("open-google-link");
 
   const CATEGORY_LABELS = {
-    bridal: "Bridal Lehenga",
+    party: "Party Wear",
     ethnic: "Ethnic Wear",
     quality: "Quality & Price",
     staff: "Staff & Fitting",

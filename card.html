@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sheetal Garments | Connect, Enquiry &amp; Boutique Showcase</title>
-  <meta name="description" content="Connect with Sheetal Garments, Deoria — Send Bridal Lehenga & Ethnic Wear enquiries, chat on WhatsApp, follow on Instagram, call or get showroom directions." />
+  <meta name="description" content="Connect with Sheetal Garments, Deoria — Send Women Clothing, Ethnic Suit &amp; Party Wear enquiries, chat on WhatsApp, follow on Instagram, call or get showroom directions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -415,7 +415,7 @@
     <div class="card-photo-frame">
       <div class="card-photo-wrap">
         <img src="assets/boutique.jpg" alt="Sheetal Garments Showroom Deoria" />
-        <span class="photo-badge">Women Ethnic &amp; Bridal Boutique</span>
+        <span class="photo-badge">Women Clothing &amp; Ethnic Wear</span>
       </div>
     </div>
 
@@ -423,7 +423,7 @@
     <header class="crest-plate">
       <h1 id="card-biz-name">Sheetal Garments</h1>
       <div class="gold-rule"></div>
-      <p class="crest-tagline" id="card-tagline">Women Clothing • Ethnic Wear • Designer Bridal Lehenga</p>
+      <p class="crest-tagline" id="card-tagline">Women Clothing • Ethnic Wear • Designer Suits &amp; Party Wear</p>
       <p class="crest-city" id="card-city">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
     </header>
 
@@ -431,8 +431,8 @@
       <!-- Real Collection Lookbook -->
       <div class="lookbook-strip">
         <div class="look-item">
-          <img src="assets/bridal.jpg" alt="Bridal Lehenga" />
-          <span>Bridal Lehenga</span>
+          <img src="assets/bridal.jpg" alt="Party Wear" />
+          <span>Party Wear</span>
         </div>
         <div class="look-item">
           <img src="assets/ethnic.jpg" alt="Women Ethnic Wear" />
@@ -480,14 +480,14 @@
       <section class="enquiry-card" aria-label="Customer enquiry form">
         <div class="enquiry-head">
           <h2>Send Quick Enquiry</h2>
-          <p>ब्राइडल लहंगा, सूट, साड़ी या रेट की जानकारी के लिए मैसेज भेजें</p>
+          <p>सूट, साड़ी, कुर्ती, पार्टी वियर या रेट की जानकारी के लिए मैसेज भेजें</p>
         </div>
 
         <div class="cat-chips" id="enq-cats">
-          <button type="button" class="cat-chip active" data-cat="Bridal Lehenga">👰 Bridal Lehenga</button>
+          <button type="button" class="cat-chip active" data-cat="Party Wear">👗 Party Wear</button>
           <button type="button" class="cat-chip" data-cat="Women Ethnic Suit">👘 Ethnic Suit</button>
           <button type="button" class="cat-chip" data-cat="Designer Saree">✨ Designer Saree</button>
-          <button type="button" class="cat-chip" data-cat="Party Wear Gown">👗 Party Gown</button>
+          <button type="button" class="cat-chip" data-cat="Kurti Set">👚 Kurti Set</button>
           <button type="button" class="cat-chip" data-cat="Price / Stock Query">💬 Price / Stock</button>
         </div>
 
@@ -503,7 +503,7 @@
             </div>
             <div class="f-group full">
               <label for="enq-msg">Message / Requirement (Optional)</label>
-              <textarea id="enq-msg" placeholder="जैसे: शादी के लिए रेड ब्राइडल लहंगे की रेंज और फोटो भेजें..."></textarea>
+              <textarea id="enq-msg" placeholder="जैसे: पार्टी वियर सूट या साड़ी की रेंज और फोटो भेजें..."></textarea>
             </div>
           </div>
 
@@ -632,7 +632,7 @@
       }
 
       if (cleanWa) {
-        const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke bridal / ethnic wear collection ke baare me jaankari chahiye.");
+        const waMsg = encodeURIComponent("Namaste Sheetal Garments! Mujhe aapke women ethnic & party wear collection ke baare me jaankari chahiye.");
         waBtn.href = "https://wa.me/" + cleanWa.replace(/^\+/, "") + "?text=" + waMsg;
       } else {
         waBtn.classList.add("is-pending");
@@ -666,7 +666,7 @@
       });
 
       // Enquiry Category Chips
-      let selectedCategory = "Bridal Lehenga";
+      let selectedCategory = "Party Wear";
       document.querySelectorAll(".cat-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           document.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));

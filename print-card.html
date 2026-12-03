@@ -9,8 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #111115;
-      --charcoal: #1b1b22;
+      --obsidian: #111116;
       --gold: #dfb852;
       --gold-soft: #f5df9d;
       --rose: #be123c;
@@ -67,8 +66,7 @@
       color: #2d2d36;
       margin-bottom: 4px;
     }
-    .field input,
-    .field select {
+    .field input {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid #d5d8e0;
@@ -77,8 +75,7 @@
       font-family: inherit;
       background: #fafbfc;
     }
-    .field input:focus,
-    .field select:focus {
+    .field input:focus {
       outline: none;
       border-color: var(--obsidian);
       background: #fff;
@@ -143,111 +140,111 @@
       box-shadow: 0 24px 52px rgba(17, 17, 21, 0.22);
     }
 
-    /* ================= FRONT SIDE (Matte Obsidian + Champagne Gold + Clear Photo Card) ================= */
+    /* ================= FRONT SIDE (Pure Typographic & Monogram Matte Obsidian + Gold) ================= */
     .card-front {
-      background: linear-gradient(135deg, #101014 0%, #1c1b22 58%, #26141d 100%);
+      background: linear-gradient(135deg, #101014 0%, #1c1b22 55%, #241019 100%);
       color: #fff;
-      display: grid;
-      grid-template-columns: 204px 1fr;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 24px 26px;
-      gap: 22px;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 36px;
     }
 
-    /* Subtle sleek corner curves */
-    .f-accent-tr {
+    /* Clean geometric corner curves (inspired by reference card) */
+    .f-curve-tl,
+    .f-curve-br {
       position: absolute;
-      top: -42px;
-      right: -42px;
-      width: 130px;
-      height: 130px;
+      width: 128px;
+      height: 128px;
       border-radius: 36px;
-      background: linear-gradient(135deg, rgba(223, 184, 82, 0.28), rgba(190, 18, 60, 0.28));
-      border: 1px solid rgba(223, 184, 82, 0.45);
+      pointer-events: none;
+    }
+    .f-curve-tl {
+      top: -54px;
+      left: -46px;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
       transform: rotate(22deg);
-      pointer-events: none;
     }
-    .f-accent-bl {
+    .f-curve-br {
+      bottom: -54px;
+      right: -46px;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      transform: rotate(22deg);
+    }
+    .f-hairline {
       position: absolute;
-      bottom: -55px;
-      left: -45px;
-      width: 135px;
-      height: 135px;
-      border-radius: 38px;
-      background: linear-gradient(135deg, rgba(223, 184, 82, 0.16), transparent);
+      inset: 11px;
       border: 1px solid rgba(223, 184, 82, 0.28);
-      transform: rotate(25deg);
+      border-radius: 12px;
       pointer-events: none;
     }
 
-    .front-photo-card {
-      position: relative;
-      z-index: 2;
-      height: 248px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
-      background: #000;
-    }
-    .front-photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .front-text-col {
+    .front-center {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
     }
-    .front-kicker {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+
+    /* Geometric SG Luxury Crest Mark */
+    .brand-emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transform: rotate(45deg);
+    }
+    .brand-emblem span {
+      transform: rotate(-45deg);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 24px;
+      font-weight: 800;
       color: var(--gold-soft);
-      margin-bottom: 6px;
+      letter-spacing: 1px;
     }
+
     .front-name-main {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: #ffffff;
+      line-height: 1.05;
     }
     .front-name-sub {
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 5.5px;
+      letter-spacing: 6px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-top: 5px;
+      margin-top: 6px;
     }
     .front-rule {
-      width: 64px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-      margin: 13px 0 11px;
+      width: 82px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 11px 0 9px;
     }
     .front-tags {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      line-height: 1.45;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
     }
     .front-city {
       font-size: 10px;
-      font-weight: 500;
-      color: rgba(245, 223, 157, 0.85);
-      margin-top: 8px;
-      line-height: 1.35;
+      color: rgba(245, 223, 157, 0.82);
+      margin-top: 5px;
     }
 
     /* ================= BACK SIDE (Pure Crisp White Studio Layout + Big Clean QR) ================= */
@@ -268,7 +265,7 @@
       width: 96px;
       height: 96px;
       border-radius: 26px;
-      background: linear-gradient(135deg, #111115, #2b2b34);
+      background: linear-gradient(135deg, #111116, #2b2b34);
       transform: rotate(22deg);
       pointer-events: none;
     }
@@ -302,7 +299,7 @@
       width: 54px;
       height: 54px;
       border-radius: 14px;
-      background: #111115;
+      background: #111116;
       border: 2px solid var(--gold);
       color: var(--gold-soft);
       font-family: "Playfair Display", Georgia, serif;
@@ -337,9 +334,7 @@
       gap: 9px;
       min-width: 0;
     }
-    .mid-head {
-      margin-bottom: 2px;
-    }
+    .mid-head { margin-bottom: 2px; }
     .mid-head strong {
       display: block;
       font-size: 15px;
@@ -376,7 +371,7 @@
       flex-shrink: 0;
     }
     .b-ico svg { width: 12px; height: 12px; fill: currentColor; }
-    .b-ico.ico-call { background: #111115; }
+    .b-ico.ico-call { background: #111116; }
     .b-ico.ico-wa   { background: linear-gradient(135deg, #25d366, #128c7e); }
     .b-ico.ico-loc  { background: #dc2626; }
     .b-ico.ico-time { background: #b45309; }
@@ -401,7 +396,7 @@
     .back-qr-box {
       padding: 7px;
       background: #fff;
-      border: 2px solid #111115;
+      border: 2px solid #111116;
       border-radius: 12px;
       box-shadow: 0 6px 18px rgba(17, 17, 21, 0.1);
     }
@@ -430,18 +425,14 @@
 
     @media (max-width: 580px) {
       .biz-card { height: 224px; }
-      .card-front {
-        grid-template-columns: 140px 1fr;
-        padding: 14px 16px;
-        gap: 14px;
-      }
-      .front-photo-card { height: 184px; border-radius: 11px; }
-      .front-kicker { font-size: 7.5px; letter-spacing: 1.3px; margin-bottom: 3px; }
-      .front-name-main { font-size: 27px; }
-      .front-name-sub { font-size: 9.5px; letter-spacing: 3.5px; }
-      .front-rule { margin: 8px 0; width: 44px; }
-      .front-tags { font-size: 9px; }
-      .front-city { font-size: 8px; margin-top: 5px; }
+      .card-front { padding: 16px 20px; }
+      .brand-emblem { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
+      .brand-emblem span { font-size: 18px; }
+      .front-name-main { font-size: 28px; }
+      .front-name-sub { font-size: 9.5px; letter-spacing: 4px; margin-top: 4px; }
+      .front-rule { margin: 7px 0 6px; width: 56px; }
+      .front-tags { font-size: 8.5px; }
+      .front-city { font-size: 8px; }
 
       .card-back {
         grid-template-columns: 82px 1fr 106px;
@@ -480,17 +471,7 @@
     <!-- Left Controls -->
     <aside class="panel">
       <h1>2-Sided Visiting Card Studio</h1>
-      <p class="sub">Matte Black &amp; Champagne Gold Front + Crisp White Back — clean studio design with real shop photo &amp; high-visibility QR.</p>
-
-      <div class="field">
-        <label for="front-img-select">Front Card Photo</label>
-        <select id="front-img-select">
-          <option value="assets/bridal.jpg">Bridal Lehenga Display</option>
-          <option value="assets/boutique.jpg">SHEETAL Showroom Front</option>
-          <option value="assets/ethnic.jpg">Ethnic Wear Showroom</option>
-          <option value="assets/interior.jpg">Showroom Counter Interior</option>
-        </select>
-      </div>
+      <p class="sub">Clean Luxury Monogram Front + Crisp White Back with Call, WhatsApp, Address &amp; Scan-to-Connect QR.</p>
 
       <div class="field">
         <label for="inp-phone">Calling Number</label>
@@ -528,19 +509,16 @@
       <div class="card-block">
         <span class="side-label">Front Side (Samne ka Hisaa)</span>
         <div class="biz-card card-front" id="card-front">
-          <div class="f-accent-tr"></div>
-          <div class="f-accent-bl"></div>
+          <div class="f-curve-tl"></div>
+          <div class="f-curve-br"></div>
+          <div class="f-hairline"></div>
 
-          <div class="front-photo-card">
-            <img id="front-bg-img" src="assets/bridal.jpg" alt="Sheetal Garments Collection" />
-          </div>
-
-          <div class="front-text-col">
-            <span class="front-kicker">Women Ethnic &amp; Bridal Studio</span>
-            <h2 class="front-name-main">Sheetal</h2>
-            <div class="front-name-sub">Garments</div>
+          <div class="front-center">
+            <div class="brand-emblem"><span>SG</span></div>
+            <h2 class="front-name-main">Sheetal Garments</h2>
+            <div class="front-name-sub">Women Clothing</div>
             <div class="front-rule"></div>
-            <p class="front-tags">Designer Bridal Lehenga • Sarees • Ethnic Wear</p>
+            <p class="front-tags">Ethnic Wear • Designer Suits • Party Wear</p>
             <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
           </div>
         </div>
@@ -562,7 +540,7 @@
           <div class="back-mid">
             <div class="mid-head">
               <strong>Connect &amp; Enquire</strong>
-              <span>Women Clothing &amp; Bridal Wear</span>
+              <span>Women Clothing &amp; Ethnic Wear</span>
             </div>
 
             <div class="b-row">
@@ -614,7 +592,6 @@
       const cfg = window.APP_CONFIG || {};
       const defaultCardUrl = window.location.href.replace(/print-card\.html.*$/, "card.html");
 
-      const frontImgSelect = document.getElementById("front-img-select");
       const inpPhone = document.getElementById("inp-phone");
       const inpWa = document.getElementById("inp-wa");
       const inpAddr = document.getElementById("inp-addr");
@@ -640,8 +617,6 @@
       }
 
       function renderCards() {
-        document.getElementById("front-bg-img").src = frontImgSelect.value;
-
         const addr = inpAddr.value.trim() || "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001";
         document.getElementById("front-loc").textContent = addr;
         document.getElementById("back-addr").textContent = addr;
@@ -661,7 +636,7 @@
             text: targetUrl,
             width: 126,
             height: 126,
-            colorDark: "#111115",
+            colorDark: "#111116",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M,
           });
@@ -680,7 +655,6 @@
         a.click();
       }
 
-      frontImgSelect.addEventListener("change", renderCards);
       document.getElementById("update-cards-btn").addEventListener("click", renderCards);
       document.getElementById("dl-front-btn").addEventListener("click", () =>
         downloadElement(document.getElementById("card-front"), "sheetal-garments-card-front.png")
