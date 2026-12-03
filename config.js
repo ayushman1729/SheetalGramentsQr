@@ -38,7 +38,7 @@ window.REVIEW_COMMENTS = [
     id: 3,
     category: "party",
     lang: "en",
-    text: "Amazing collection of designer party wear gowns, sarees, and festive suits at Sheetal Garments, Deoria. They have the latest trending designs at very reasonable prices.",
+    text: "Amazing collection of designer party wear gowns, co-ord sets, and festive suits at Sheetal Garments, Deoria. They have the latest trending designs at very reasonable prices.",
   },
   {
     id: 4,
@@ -52,13 +52,13 @@ window.REVIEW_COMMENTS = [
     id: 5,
     category: "ethnic",
     lang: "en",
-    text: "One-stop destination for women ethnic wear in Deoria! From daily-wear kurtis and designer suits to sarees and festive wear, Sheetal Garments has something special for every occasion.",
+    text: "One-stop destination for ethnic & casual women's wear in Deoria! From daily-wear kurtis and designer suits to co-ord sets and festive wear, Sheetal Garments has something special for every occasion.",
   },
   {
     id: 6,
     category: "ethnic",
     lang: "hi",
-    text: "देवरिया में महिलाओं के एथनिक वियर के लिए बेहतरीन शॉप। यहाँ सूट, साड़ी, कुर्ती सेट और लेडीज गारमेंट्स की बहुत बढ़िया और ट्रेंडी रेंज मिलती है।",
+    text: "देवरिया में महिलाओं के एथनिक और कैजुअल वियर के लिए बेहतरीन शॉप। यहाँ सूट, कुर्ती सेट, कॉ-ऑर्ड सेट और लेडीज गारमेंट्स की बहुत बढ़िया और ट्रेंडी रेंज मिलती है।",
   },
   {
     id: 7,
@@ -104,7 +104,7 @@ window.REVIEW_COMMENTS = [
     id: 13,
     category: "staff",
     lang: "en",
-    text: "Very polite and patient staff at Sheetal Garments! They showed us plenty of ethnic suits, sarees, and party wear happily and helped with proper size and fitting.",
+    text: "Very polite and patient staff at Sheetal Garments! They showed us plenty of ethnic suits, kurtis, and casual & party wear happily and helped with proper size and fitting.",
   },
   {
     id: 14,

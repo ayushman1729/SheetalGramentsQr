@@ -142,78 +142,87 @@
       box-shadow: 0 24px 52px rgba(17, 17, 21, 0.22);
     }
 
-    /* ================= FRONT SIDE (Framed Shop Photo Top + Matte Obsidian & Gold Nameplate Bottom) ================= */
+    /* ================= FRONT SIDE (Full Clean Storefront Photo + Professional Bottom Nameplate) ================= */
     .card-front {
-      background: linear-gradient(155deg, #101014 0%, #1c1b22 60%, #241019 100%);
+      background: #101014;
       color: #fff;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 16px 15px;
-      gap: 10px;
-      border: 1.5px solid rgba(223, 184, 82, 0.55);
+      justify-content: flex-end;
+      padding: 18px 26px;
+      border: 1.5px solid rgba(223, 184, 82, 0.75);
     }
-    .front-photo-frame {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 158px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
-    }
-    .front-photo-frame img {
+    .front-photo-bg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      display: block;
+      object-position: center top;
+      z-index: 0;
+    }
+    .front-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 14, 18, 0.04) 0%,
+        rgba(14, 14, 18, 0.16) 36%,
+        rgba(16, 14, 19, 0.88) 62%,
+        rgba(14, 12, 16, 0.98) 100%
+      );
+    }
+    .front-gold-border {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(223, 184, 82, 0.55);
+      border-radius: 11px;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .front-center {
       position: relative;
-      z-index: 2;
-      flex: 1;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       text-align: center;
     }
     .front-name-main {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 27px;
+      font-size: 31px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: #ffffff;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
       line-height: 1.05;
     }
     .front-name-sub {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 3.2px;
+      letter-spacing: 3.4px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-top: 4px;
+      margin-top: 5px;
     }
     .front-rule {
-      width: 72px;
+      width: 84px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 6px 0 5px;
+      margin: 7px 0 6px;
     }
     .front-tags {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.9px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.92);
     }
     .front-city {
       font-size: 9.5px;
-      color: rgba(245, 223, 157, 0.88);
+      color: rgba(245, 223, 157, 0.9);
       margin-top: 3px;
     }
 
@@ -305,32 +314,13 @@
       min-width: 0;
     }
     .back-brand-head {
-      display: flex;
-      align-items: center;
-      gap: 11px;
       padding-bottom: 10px;
       border-bottom: 1.5px solid #e6e8ee;
-    }
-    .sg-crest {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: #111116;
-      border: 2px solid var(--gold);
-      color: var(--gold-soft);
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 19px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(17, 17, 21, 0.15);
     }
     .mid-head strong {
       display: block;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--obsidian);
       line-height: 1.1;
@@ -379,11 +369,10 @@
 
     @media (max-width: 580px) {
       .biz-card { height: 224px; }
-      .card-front { padding: 10px 12px 11px; gap: 6px; }
-      .front-photo-frame { height: 110px; border-radius: 9px; }
-      .front-name-main { font-size: 20px; }
-      .front-name-sub { font-size: 7.5px; letter-spacing: 2px; margin-top: 2px; }
-      .front-rule { margin: 4px 0 3px; width: 48px; }
+      .card-front { padding: 12px 16px; }
+      .front-name-main { font-size: 23px; }
+      .front-name-sub { font-size: 8px; letter-spacing: 2.2px; margin-top: 3px; }
+      .front-rule { margin: 5px 0 4px; width: 56px; }
       .front-tags { font-size: 7.5px; }
       .front-city { font-size: 7.5px; margin-top: 2px; }
 
@@ -399,10 +388,9 @@
       .qr-caption { font-size: 8px; }
       .qr-subcaption { display: none; }
       .back-right-col { gap: 6px; }
-      .back-brand-head { gap: 7px; padding-bottom: 6px; }
-      .sg-crest { width: 34px; height: 34px; font-size: 14px; border-radius: 9px; }
-      .mid-head strong { font-size: 14px; }
-      .mid-head span { font-size: 7px; }
+      .back-brand-head { padding-bottom: 6px; }
+      .mid-head strong { font-size: 16px; }
+      .mid-head span { font-size: 7.5px; }
       .b-row { font-size: 9.5px; gap: 6px; }
       .b-row.wrap-row span.txt { font-size: 8px; }
       .b-ico { width: 18px; height: 18px; border-radius: 5px; }
@@ -471,15 +459,15 @@
       <div class="card-block">
         <span class="side-label">Front Side (Samne ka Hisaa)</span>
         <div class="biz-card card-front" id="card-front">
-          <div class="front-photo-frame">
-            <img id="front-bg-img" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
-          </div>
+          <img id="front-bg-img" class="front-photo-bg" src="assets/boutique.jpg" alt="Sheetal Garments Showroom" />
+          <div class="front-scrim"></div>
+          <div class="front-gold-border"></div>
 
           <div class="front-center">
             <h2 class="front-name-main">Sheetal Garments</h2>
             <div class="front-name-sub">Ethnic &amp; Casual Women’s Wear</div>
             <div class="front-rule"></div>
-            <p class="front-tags">Suits • Sarees • Kurtis • Party Wear</p>
+            <p class="front-tags">Suits • Kurtis • Co-ord Sets • Party Wear</p>
             <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
           </div>
         </div>
@@ -502,7 +490,6 @@
 
           <div class="back-right-col">
             <div class="back-brand-head">
-              <div class="sg-crest">SG</div>
               <div class="mid-head">
                 <strong>Sheetal Garments</strong>
                 <span>Ethnic &amp; Casual Women’s Wear</span>
