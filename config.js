@@ -13,7 +13,9 @@ window.APP_CONFIG = {
   businessName: "Sheetal Garments",
   brandTagline: "Women Clothing • Ethnic Wear • Designer Bridal Lehenga",
   address: "Deoria, Uttar Pradesh",
-  phone: "", // Optional: e.g. "+91 98XXXXXXXX" (if added, Call/WhatsApp buttons appear on Visiting Card)
+  phone: "", // e.g. "+91 98XXXXXXXX"
+  whatsapp: "", // e.g. "+91 98XXXXXXXX" (defaults to phone if empty)
+  instagramUrl: "", // e.g. "https://instagram.com/sheetalgarments_deoria"
   timings: "10:00 AM – 8:30 PM",
 
   // Direct Google Business "Ask for reviews" link for Sheetal Garments:
