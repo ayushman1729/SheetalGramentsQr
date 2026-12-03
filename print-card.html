@@ -135,19 +135,19 @@
       color: var(--maroon);
     }
 
-    /* Standard 3.5:2 Landscape Visiting Card (490 x 280) */
+    /* Standard 3.5:2 Landscape Visiting Card (525 x 300) */
     .biz-card {
-      width: 490px;
+      width: 525px;
       max-width: 100%;
-      height: 280px;
+      height: 300px;
       border-radius: 18px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 22px 48px rgba(33, 6, 16, 0.24);
     }
 
-    @media (max-width: 540px) {
-      .biz-card { height: 225px; }
+    @media (max-width: 560px) {
+      .biz-card { height: 230px; }
     }
 
     /* ================= FRONT SIDE (Dark Luxury + Real Photo + Name) ================= */
@@ -249,13 +249,13 @@
       letter-spacing: 0.4px;
     }
 
-    /* ================= BACK SIDE (Ivory Clean + Details + QR Code) ================= */
+    /* ================= BACK SIDE (Ivory Clean + Real Brand Icons + Big High-Contrast QR) ================= */
     .card-back {
       background: #fffdfb;
       color: var(--ink);
       border: 1.5px solid #dfc9d0;
       display: grid;
-      grid-template-columns: 145px 1fr;
+      grid-template-columns: 1fr 178px;
       padding: 20px 22px;
       gap: 16px;
       align-items: center;
@@ -269,36 +269,43 @@
       z-index: 1;
     }
     .back-corner-bl {
-      bottom: -44px;
-      left: -44px;
+      bottom: -46px;
+      left: -46px;
       background: linear-gradient(135deg, var(--maroon), var(--crimson));
       transform: rotate(45deg);
     }
     .back-corner-tr {
-      top: -44px;
-      right: -44px;
+      top: -46px;
+      right: -46px;
       background: linear-gradient(135deg, var(--gold), var(--crimson));
       transform: rotate(45deg);
     }
 
-    .back-left {
+    .back-details-col {
       position: relative;
       z-index: 2;
-      border-right: 2px solid #ecd9df;
-      padding-right: 14px;
       display: flex;
       flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      padding-right: 10px;
+    }
+    .back-brand-head {
+      display: flex;
       align-items: center;
-      text-align: center;
-      gap: 6px;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #eedbe2;
+      margin-bottom: 2px;
     }
     .back-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(107, 15, 43, 0.16);
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(107, 15, 43, 0.15);
     }
     .back-thumb img {
       width: 100%;
@@ -306,77 +313,53 @@
       object-fit: cover;
       display: block;
     }
-    .back-left h3 {
+    .back-brand-text h3 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--maroon);
-      line-height: 1.15;
+      line-height: 1.1;
     }
-    .back-left p {
+    .back-brand-text span {
+      display: block;
       font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .back-right {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .back-details {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-    .back-title {
-      margin-bottom: 2px;
-    }
-    .back-title strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--maroon);
-    }
-    .back-title span {
-      display: block;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
       color: #b45309;
+      margin-top: 2px;
     }
 
     .b-row {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 10.5px;
-      color: #2d1f25;
+      gap: 8px;
+      font-size: 11px;
+      color: #211419;
       font-weight: 600;
       line-height: 1.25;
     }
     .b-ico {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      background: var(--maroon);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       color: #fff;
-      font-size: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
+    .b-ico svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+    .b-ico.ico-call { background: linear-gradient(135deg, #9f1239, #6b0f2b); }
+    .b-ico.ico-wa   { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .b-ico.ico-ig   { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
+    .b-ico.ico-loc  { background: linear-gradient(135deg, #ea4335, #c5221f); }
+
     .b-row span.txt {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -387,50 +370,74 @@
     }
     .b-row.wrap-row span.txt {
       white-space: normal;
-      font-size: 9.5px;
-      line-height: 1.25;
+      font-size: 10px;
+      line-height: 1.3;
     }
 
     .back-qr-wrap {
+      position: relative;
+      z-index: 2;
+      border-left: 2px solid #eedbe2;
+      padding-left: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      justify-content: center;
+      gap: 7px;
+      height: 100%;
     }
     .back-qr-box {
-      padding: 5px;
-      background: #fff;
-      border: 2px solid var(--maroon);
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(107, 15, 43, 0.12);
+      padding: 8px;
+      background: #ffffff;
+      border: 2.5px solid #210610;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(33, 6, 16, 0.14);
     }
     #back-qrcode {
-      width: 88px;
-      height: 88px;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .qr-caption {
-      font-size: 8.5px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--maroon);
       text-align: center;
+      line-height: 1.25;
+    }
+    .qr-subcaption {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      margin-top: -4px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .card-back {
-        grid-template-columns: 112px 1fr;
+        grid-template-columns: 1fr 124px;
         padding: 12px 14px;
         gap: 10px;
       }
-      .back-thumb { width: 52px; height: 52px; }
-      .back-left h3 { font-size: 13px; }
-      .back-qr-box { padding: 4px; }
-      #back-qrcode { width: 70px; height: 70px; }
-      #back-qrcode img, #back-qrcode canvas { width: 70px !important; height: 70px !important; }
-      .b-row { font-size: 9.5px; gap: 5px; }
-      .b-ico { width: 17px; height: 17px; font-size: 9px; }
+      .back-details-col { gap: 5px; padding-right: 4px; }
+      .back-brand-head { gap: 7px; padding-bottom: 5px; }
+      .back-thumb { width: 34px; height: 34px; border-radius: 8px; }
+      .back-brand-text h3 { font-size: 14px; }
+      .back-brand-text span { font-size: 8px; }
+      .back-qr-wrap { padding-left: 10px; gap: 4px; }
+      .back-qr-box { padding: 5px; border-radius: 10px; }
+      #back-qrcode { width: 96px; height: 96px; }
+      #back-qrcode img, #back-qrcode canvas { width: 96px !important; height: 96px !important; }
+      .b-row { font-size: 9.5px; gap: 6px; }
+      .b-row.wrap-row span.txt { font-size: 8.5px; }
+      .b-ico { width: 18px; height: 18px; border-radius: 5px; }
+      .b-ico svg { width: 10px; height: 10px; }
+      .qr-caption { font-size: 8px; }
+      .qr-subcaption { display: none; }
       .front-inner h2 { font-size: 26px; }
     }
 
@@ -518,49 +525,57 @@
 
       <!-- BACK SIDE -->
       <div class="card-block">
-        <span class="side-label">Back Side (Peeche Details + QR Code)</span>
+        <span class="side-label">Back Side (Peeche Details + Big QR Code)</span>
         <div class="biz-card card-back" id="card-back">
           <div class="back-corner-bl"></div>
           <div class="back-corner-tr"></div>
 
-          <div class="back-left">
-            <div class="back-thumb">
-              <img src="assets/bridal.jpg" alt="Bridal Lehenga Collection" />
+          <div class="back-details-col">
+            <div class="back-brand-head">
+              <div class="back-thumb">
+                <img src="assets/bridal.jpg" alt="Bridal Lehenga Collection" />
+              </div>
+              <div class="back-brand-text">
+                <h3 id="back-biz-name">Sheetal Garments</h3>
+                <span>Bridal Lehenga &amp; Women Ethnic • 9 AM – 9 PM</span>
+              </div>
             </div>
-            <h3 id="back-biz-name">Sheetal Garments</h3>
-            <p>Women Clothing &amp; Bridal Wear</p>
+
+            <div class="b-row">
+              <span class="b-ico ico-call" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+              </span>
+              <span class="txt" id="back-phone">+91 94516 34370</span>
+            </div>
+
+            <div class="b-row">
+              <span class="b-ico ico-wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1.01-.33-1.74-.64-3.05-1.32-5.04-4.38-5.19-4.58-.15-.2-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.55.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.18.01.43-.07.68.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/></svg>
+              </span>
+              <span class="txt" id="back-wa">WhatsApp: +91 94516 34370</span>
+            </div>
+
+            <div class="b-row">
+              <span class="b-ico ico-ig" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              </span>
+              <span class="txt" id="back-ig">Instagram Profile</span>
+            </div>
+
+            <div class="b-row wrap-row">
+              <span class="b-ico ico-loc" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              </span>
+              <span class="txt" id="back-addr">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</span>
+            </div>
           </div>
 
-          <div class="back-right">
-            <div class="back-details">
-              <div class="back-title">
-                <strong>Connect &amp; Enquire</strong>
-                <span>Raghav Nagar, Deoria • UP</span>
-              </div>
-              <div class="b-row">
-                <span class="b-ico">📞</span>
-                <span class="txt" id="back-phone">+91 94516 34370</span>
-              </div>
-              <div class="b-row">
-                <span class="b-ico">💬</span>
-                <span class="txt" id="back-wa">WhatsApp: +91 94516 34370</span>
-              </div>
-              <div class="b-row">
-                <span class="b-ico">📸</span>
-                <span class="txt" id="back-ig">Instagram Profile</span>
-              </div>
-              <div class="b-row wrap-row">
-                <span class="b-ico">📍</span>
-                <span class="txt" id="back-addr">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</span>
-              </div>
+          <div class="back-qr-wrap">
+            <div class="back-qr-box">
+              <div id="back-qrcode"></div>
             </div>
-
-            <div class="back-qr-wrap">
-              <div class="back-qr-box">
-                <div id="back-qrcode"></div>
-              </div>
-              <span class="qr-caption">Scan to Connect</span>
-            </div>
+            <span class="qr-caption">Scan to Connect</span>
+            <span class="qr-subcaption">Enquiry • WhatsApp • Maps</span>
           </div>
         </div>
       </div>
@@ -639,8 +654,8 @@
         if (typeof QRCode !== "undefined") {
           new QRCode(qrBox, {
             text: targetUrl,
-            width: 88,
-            height: 88,
+            width: 136,
+            height: 136,
             colorDark: "#210610",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M,
