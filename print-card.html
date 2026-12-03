@@ -629,15 +629,14 @@
             </svg>
           </div>
 
-          <!-- Clean Boutique Name & Details -->
+          <!-- Clean Boutique Name & Tagline -->
           <div class="front-text-col">
             <span class="front-kicker">Women’s Boutique</span>
             <h2 class="front-name-main">Sheetal</h2>
             <div class="front-name-garments">Garments</div>
             <div class="front-rule"></div>
             <p class="front-sub">Ethnic &amp; Casual Women’s Wear</p>
-            <p class="front-tags">Suits • Kurtis • Co-ord Sets • Party Wear</p>
-            <p class="front-city" id="front-loc">Near Central Bank of India, Raghav Nagar, Deoria, UP 274001</p>
+            <p class="front-city">Deoria, Uttar Pradesh</p>
           </div>
         </div>
       </div>
@@ -737,7 +736,6 @@
 
       function renderCards() {
         const addr = inpAddr.value.trim() || "Near Central Bank of India, Raghav Nagar, Deoria, UP 274001";
-        document.getElementById("front-loc").textContent = addr;
         document.getElementById("back-addr").textContent = addr;
 
         const phone = inpPhone.value.trim();
