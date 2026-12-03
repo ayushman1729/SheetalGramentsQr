@@ -168,13 +168,13 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.48;
+      opacity: 0.6;
       filter: contrast(1.06) saturate(1.08);
     }
     .front-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(23, 4, 11, 0.42) 0%, rgba(23, 4, 11, 0.88) 85%);
+      background: radial-gradient(circle at center, rgba(23, 4, 11, 0.36) 0%, rgba(23, 4, 11, 0.82) 88%);
     }
 
     /* Geometric Corner Accents (inspired by reference card) */
@@ -555,13 +555,6 @@
               <span class="txt" id="back-wa">WhatsApp: +91 94516 34370</span>
             </div>
 
-            <div class="b-row">
-              <span class="b-ico ico-ig" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-              </span>
-              <span class="txt" id="back-ig">Instagram Profile</span>
-            </div>
-
             <div class="b-row wrap-row">
               <span class="b-ico ico-loc" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
@@ -575,7 +568,7 @@
               <div id="back-qrcode"></div>
             </div>
             <span class="qr-caption">Scan to Connect</span>
-            <span class="qr-subcaption">Enquiry • WhatsApp • Maps</span>
+            <span class="qr-subcaption">Enquiry • WhatsApp • Insta • Maps</span>
           </div>
         </div>
       </div>
@@ -644,7 +637,6 @@
         const wa = inpWa.value.trim() || phone;
         document.getElementById("back-phone").textContent = phone || "Add Calling Number";
         document.getElementById("back-wa").textContent = wa ? "WhatsApp: " + wa : "WhatsApp Enquiry";
-        document.getElementById("back-ig").textContent = formatIgLabel(inpIg.value);
 
         const targetUrl = buildTargetUrl();
         document.getElementById("preview-connect-link").href = targetUrl;
